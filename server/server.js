@@ -48,6 +48,9 @@ function serve(req, res, url) {
   const hit = resolveFile(url.pathname);
   if (hit && hit.redirect) return send(res, 301, '', { Location: url.pathname.replace(/^\/+/, '/') + '/' + url.search });
   if (!hit) {
+    // страницы прежнего сайта: отдельных страниц туров больше нет, открываем нужный тур на главной
+    const old = /^\/(en\/)?(?:tours|app)(?:\/([a-z-]+))?(?:\/(?:index\.html)?)?$/.exec(url.pathname);
+    if (old) return send(res, 302, '', { Location: '/' + (old[1] || '') + (old[2] ? '?tour=' + old[2] + '#program' : '#tours') });
     const page = path.join(ROOT, '404.html');
     const body = fs.existsSync(page) ? fs.readFileSync(page) : 'Not found';
     return send(res, 404, req.method === 'HEAD' ? '' : body, { 'Content-Type': TYPES.html });
