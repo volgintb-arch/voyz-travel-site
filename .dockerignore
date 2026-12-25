@@ -1,0 +1,7 @@
+.git
+shots
+data
+__pycache__
+*.py
+*.md
+*.zip
