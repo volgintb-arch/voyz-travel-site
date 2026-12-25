@@ -1,7 +1,7 @@
 // Сайт туров VOYZ: раздаёт готовые страницы и передаёт заявки из формы в Telegram-бот.
 // Без зависимостей. Настройки: BOT_TOKEN, CHAT_ID, PORT, SITE_DIR.
 'use strict';
-const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
+const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 
 const ROOT = path.resolve(process.env.SITE_DIR || path.join(__dirname, 'public'));
 const PORT = Number(process.env.PORT || 3000);
@@ -102,13 +102,46 @@ function readBody(req) {
   });
 }
 
-async function telegram(method, payload) {
-  const r = await fetch(`${API}/bot${BOT_TOKEN}/${method}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(10e3)
+// Только IPv4 и 7 секунд на соединение: встроенный fetch даёт адресу 250 мс, и с этого сервера Telegram не успевает ответить.
+function post(url, payload) {
+  return new Promise((resolve, reject) => {
+    const data = Buffer.from(JSON.stringify(payload));
+    const req = (url.protocol === 'http:' ? http : https).request(url, {
+      method: 'POST', family: 4, agent: false, headers: { 'Content-Type': 'application/json', 'Content-Length': data.length }
+    });
+    let connected = false;
+    const fail = (message) => { req.destroy(); reject(Object.assign(new Error(message), { connected })); };
+    let timer = setTimeout(() => fail('нет соединения с Telegram'), 7e3);
+    req.on('socket', (s) => s.once(url.protocol === 'http:' ? 'connect' : 'secureConnect', () => {
+      connected = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => fail('Telegram не ответил'), 10e3);
+    }));
+    req.on('error', (e) => { clearTimeout(timer); fail(`нет связи с Telegram (${e.code || e.message})`); });
+    req.on('response', (res) => {
+      const parts = [];
+      res.on('data', (c) => parts.push(c));
+      res.on('error', (e) => { clearTimeout(timer); fail(e.message); });
+      res.on('end', () => { clearTimeout(timer); resolve({ status: res.statusCode, text: Buffer.concat(parts).toString('utf8') }); });
+    });
+    req.end(data);
   });
-  const body = await r.json();
-  if (!body.ok) throw new Error(`Telegram ${r.status}: ${body.description}`);
-  return body.result;
+}
+
+async function telegram(method, payload) {
+  const url = new URL(`${API}/bot${BOT_TOKEN}/${method}`);
+  for (let attempt = 1; ; attempt++) {
+    let r;
+    try { r = await post(url, payload); } catch (e) {
+      // повторяем, только если запрос точно не ушёл: иначе заявка могла бы прийти дважды
+      if (e.connected || attempt === 3) throw e;
+      continue;
+    }
+    let body;
+    try { body = JSON.parse(r.text); } catch { throw new Error(`Telegram ${r.status}: ответ не разобран`); }
+    if (!body.ok) throw new Error(`Telegram ${r.status}: ${body.description}`);
+    return body.result;
+  }
 }
 
 async function request(req, res) {
