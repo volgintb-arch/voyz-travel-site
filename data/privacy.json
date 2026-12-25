@@ -1,0 +1,87 @@
+{
+  "updated": {"ru": "Редакция от 25 декабря 2026 года", "en": "Version of 25 December 2026"},
+  "sections": [
+    {"ru": ["1. Кто отвечает за данные", [
+      "Оператор персональных данных — индивидуальный предприниматель Волгин Александр Александрович, ИНН 20406199540006, адрес: Кыргызская Республика, г. Бишкек, ул. Достоевского, 79к. Далее — «мы».",
+      "Политика действует для сайта VOYZ Travel: его страниц, формы заявки и переписки, которая начинается после заявки.",
+      "Вопросы и запросы о персональных данных присылайте на info@voyz.travel."]],
+     "en": ["1. Who is responsible for your data", [
+      "The personal data operator is the individual entrepreneur Volgin Alexandr Alexandrovich, taxpayer number (INN) 20406199540006, address: 79k Dostoevsky Street, Bishkek, Kyrgyz Republic. Below — “we”.",
+      "This policy covers the VOYZ Travel website: its pages, the request form and the correspondence that follows a request.",
+      "Please send questions and requests about personal data to info@voyz.travel."]]},
+    {"ru": ["2. Какие данные мы обрабатываем", [
+      ["Из заявки: имя, контакт для связи (Telegram, телефон или другой, который вы укажете), выбранный тур и даты, число участников и пожелания.",
+       "Из переписки: то, что вы сами нам сообщите.",
+       "Для поездки: если вы решите ехать, мы отдельно запросим данные, без которых её не организовать. Например, для посещения Кель-Суу в пограничной зоне нужны данные документа, удостоверяющего личность.",
+       "Технические данные: IP-адрес, тип браузера и время запроса. Их получают сервисы, через которые открывается сайт (раздел 5)."],
+      "Пожалуйста, не указывайте в заявке сведения о здоровье, паспортные данные и данные банковских карт."]],
+     "en": ["2. What data we process", [
+      ["From the request: your name, a contact (Telegram, phone or another one you give), the chosen tour and dates, the number of travellers and your wishes.",
+       "From correspondence: whatever you choose to tell us.",
+       "For the trip: if you decide to travel, we will ask separately for the data needed to organise it. For example, visiting Kel-Suu in the border zone requires details of an identity document.",
+       "Technical data: IP address, browser type and time of the request. These are received by the services that deliver the website (section 5)."],
+      "Please do not include health information, passport details or bank card details in the request."]]},
+    {"ru": ["3. Как работает форма заявки", [
+      "Сейчас форма не отправляет данные на сервер. Она собирает текст заявки и сохраняет его в памяти вашего браузера, а вы сами решаете, скопировать ли его и отправить нам. До отправки мы этих данных не видим.",
+      "Сохранённые заявки можно удалить, очистив данные сайта в настройках браузера."]],
+     "en": ["3. How the request form works", [
+      "At the moment the form does not send data to a server. It prepares the text of your request and stores it in your browser, and you decide whether to copy it and send it to us. We do not see this data until you send it.",
+      "You can delete saved requests by clearing the site data in your browser settings."]]},
+    {"ru": ["4. Зачем и на каком основании", [
+      ["Ответить на заявку, подготовить программу и расчёт — по вашей просьбе и с вашего согласия.",
+       "Организовать поездку: разместить группу, оформить разрешения, быть на связи в пути — для договора с вами.",
+       "Вести учёт и отвечать на законные запросы государственных органов — по обязанности, установленной законом."],
+      "Мы не продаём данные, не показываем на сайте рекламу и не присылаем рассылки без отдельного согласия."]],
+     "en": ["4. Why and on what basis", [
+      ["To answer your request and prepare a programme and a quote — at your request and with your consent.",
+       "To organise the trip: accommodation, permits and contact on the road — for our contract with you.",
+       "To keep records and answer lawful requests from state bodies — as required by law."],
+      "We do not sell data, show no advertising on the website and send no newsletters without separate consent."]]},
+    {"ru": ["5. Кто ещё получает данные", [
+      ["Участники организации поездки: гостиницы, лагеря, водители и проводники — только то, что нужно для вашего тура.",
+       "Государственные органы: для разрешений в пограничную зону и по законным запросам.",
+       "GitHub (США): на его серверах размещён сайт, поэтому сервис получает технические данные посетителей.",
+       "Google Fonts (США): с его серверов загружается один из шрифтов, поэтому сервис получает ваш IP-адрес.",
+       "Instagram, Telegram и WhatsApp: если вы переходите к нам туда или пишете там, данные обрабатываются и по правилам этих сервисов."],
+      "Часть сервисов находится за пределами Кыргызстана, поэтому технические данные и переписка могут обрабатываться за рубежом."]],
+     "en": ["5. Who else receives data", [
+      ["Those who help run the trip: hotels, camps, drivers and local guides — only what your tour requires.",
+       "State bodies: for border-zone permits and on lawful request.",
+       "GitHub (USA): hosts the website and therefore receives visitors' technical data.",
+       "Google Fonts (USA): one of the fonts is loaded from its servers, so the service receives your IP address.",
+       "Instagram, Telegram and WhatsApp: if you follow our links or write to us there, data is also processed under the rules of those services."],
+      "Some of these services are outside Kyrgyzstan, so technical data and correspondence may be processed abroad."]]},
+    {"ru": ["6. Cookie и аналитика", [
+      "Мы не ставим на сайте счётчики посещений, рекламные пиксели и собственные файлы cookie. В памяти браузера сохраняется только заявка, которую вы заполнили."]],
+     "en": ["6. Cookies and analytics", [
+      "We do not use visit counters, advertising pixels or our own cookies on this website. Only the request you have filled in is stored in your browser."]]},
+    {"ru": ["7. Сколько храним", [
+      ["Заявки и переписку, после которых поездка не состоялась, — до 3 лет с последнего сообщения.",
+       "Данные о состоявшихся поездках и оплатах — 5 лет.",
+       "Данные документов для разрешений — до окончания поездки, если закон не требует хранить их дольше."],
+      "Затем мы удаляем данные. По вашей просьбе удалим раньше, если закон не обязывает нас их хранить."]],
+     "en": ["7. How long we keep data", [
+      ["Requests and correspondence that did not lead to a trip — up to 3 years after the last message.",
+       "Data about completed trips and payments — 5 years.",
+       "Identity document details for permits — until the end of the trip, unless the law requires us to keep them longer."],
+      "After that we delete the data. We will delete it earlier at your request unless the law obliges us to keep it."]]},
+    {"ru": ["8. Ваши права", [
+      "Вы можете узнать, какие ваши данные у нас есть, получить их копию, исправить или удалить их, ограничить обработку, возразить против неё и отозвать согласие.",
+      "Напишите на info@voyz.travel. Мы ответим не позднее 10 рабочих дней и можем попросить подтвердить, что запрос отправили именно вы.",
+      "Вы также можете обратиться в Государственное агентство по защите персональных данных при Кабинете Министров Кыргызской Республики или в суд. Если вы живёте в другой стране, за вами сохраняются права, которые даёт её закон."]],
+     "en": ["8. Your rights", [
+      "You can find out what data we hold about you, get a copy, correct or delete it, restrict or object to its processing and withdraw your consent.",
+      "Write to info@voyz.travel. We will answer within 10 working days and may ask you to confirm that the request came from you.",
+      "You may also contact the State Agency for Personal Data Protection under the Cabinet of Ministers of the Kyrgyz Republic or go to court. If you live in another country, you keep the rights its law gives you."]]},
+    {"ru": ["9. Другие люди и дети", [
+      "Если вы указываете данные других участников поездки, убедитесь, что они согласны. Данные детей передают только их родители или законные представители."]],
+     "en": ["9. Other people and children", [
+      "If you give us data about other travellers, make sure they agree. Children's data may be given only by their parents or legal guardians."]]},
+    {"ru": ["10. Закон и изменения", [
+      "Мы обрабатываем данные по Цифровому кодексу Кыргызской Республики от 31 июля 2025 года № 178.",
+      "Если политика изменится, мы опубликуем новую редакцию на этой странице и укажем её дату."]],
+     "en": ["10. Law and changes", [
+      "We process data under the Digital Code of the Kyrgyz Republic No. 178 of 31 July 2025.",
+      "If this policy changes, we will publish the new version on this page with its date."]]}
+  ]
+}
