@@ -94,3 +94,10 @@ summary:after,.faq summary:after{color:var(--ink)!important;background:transpare
 .w{padding-top:.2em;margin-top:-.2em}
 /* первый экран на светлом фото: текст читается */
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,0) 70%);pointer-events:none}
+
+/* --- политика: тёмный текст на светлом фоне; карточки команды; реквизиты --- */
+.phead .prose p.body:not(.dim),.phead .prose li{color:var(--ink)}
+.prose ul{margin:14px 0;padding-left:22px;list-style:disc}.prose li{margin:8px 0}.prose p.body{margin:12px 0}
+.team-cards{display:grid;gap:20px}
+.person-top .person-avatar.person-initials{display:grid;place-items:center;background:var(--lime);color:#111;font-size:28px;font-weight:800;line-height:1}
+.person-card>.body+.person-link{margin-top:24px}

@@ -20,6 +20,7 @@ VER = str(int(__import__('time').time()))   # cache-busting suffix for css/js, n
 def load(p): return json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 BASE, EXTRA, CR = load('data/tours.json'), load('data/tours_extra.json'), load('data/credits.json')
 PEOPLE = load('data/team.json')
+PRIVACY, COMPANY = load('data/privacy.json'), load('data/company.json')
 EN_PATH = os.path.join(ROOT, 'data/en.json')
 EN = load('data/en.json') if os.path.exists(EN_PATH) else {}
 HAS_EN = os.path.exists(EN_PATH)
@@ -146,20 +147,25 @@ def footer(root, modal_html='', mbar_html=''):
 <div><p class="meta dim">Связаться</p><ul><li><a href="#request" data-open-form="footer">Оставить заявку</a></li>
 <li><a data-contact="telegram" hidden>Telegram</a></li><li><a data-contact="whatsapp" hidden>WhatsApp</a></li><li><a data-contact="phone" hidden>Позвонить</a></li><li><a data-contact="email" hidden>Написать на почту</a></li>
 <li><a href="https://www.instagram.com/voyz_travel/" target="_blank" rel="noopener noreferrer">Instagram · @voyz_travel ↗</a></li>
+<li><a href="https://www.instagram.com/alexandr_volgin/" target="_blank" rel="noopener noreferrer">Instagram · @alexandr_volgin ↗</a></li>
 <li><a href="https://voyz.ru" rel="noopener">voyz.ru</a></li></ul></div></div>
-<div class="bot meta dim"><span>© VOYZ Travel</span><span><a href="{root}{PFX}privacy/">Политика конфиденциальности</a></span></div></div></footer>
+<div class="bot meta dim"><span>© VOYZ Travel<br>{'<br>'.join(H(x) for x in COMPANY[LANG])}</span><span><a href="{root}{PFX}privacy/">Политика конфиденциальности</a></span></div></div></footer>
 {modal_html}{tabbar(root)}<script src="{root}assets/config.js?v={VER}"></script><script src="{root}assets/site.js?v={VER}"></script><script src="{root}assets/scale.js?v={VER}"></script><script src="{root}assets/stories.js?v={VER}"></script><script src="{root}assets/v2.js?v={VER}"></script><script src="{root}assets/schedule.js?v={VER}"></script></body></html>'''
 
 # ---------------- blocks ----------------
 
+def avatar(person, root):
+    if person.get('photo'): return f'<img class="person-avatar" src="{root}{H(person["photo"])}" alt="{H(person["name"])}" width="96" height="96" loading="lazy">'
+    return f'<span class="person-avatar person-initials" aria-hidden="true">{H("".join(w[0] for w in tt(person["name"]).split()[:2]))}</span>'
+
 def team_block(root):
     cards = ''
     for person in PEOPLE['members']:
-        cards += f'''<article class="person-card"><div class="person-top"><img class="person-avatar" src="{root}{H(person['photo'])}" alt="{H(person['name'])}" width="96" height="96" loading="lazy"><div><p class="meta dim">{H(person['role'])}</p><h3 class="h3">{H(person['name'])}</h3></div></div>
-<p class="body dim">{H(person['bio'])}</p><p class="person-experience">{H(person['experience'])}</p>
-<a class="person-link" href="{H(person['about_url'])}" target="_blank" rel="noopener noreferrer">Познакомиться в Instagram <span aria-hidden="true">↗</span></a></article>'''
+        cards += f'''<article class="person-card"><div class="person-top">{avatar(person, root)}<div><p class="meta dim">{H(person['role'])}</p><h3 class="h3">{H(person['name'])}</h3></div></div>
+<p class="body dim">{H(person['bio'])}</p>{f'<p class="person-experience">{H(person["experience"])}</p>' if person.get('experience') else ''}
+<a class="person-link" href="{H(person['about_url'])}" target="_blank" rel="noopener noreferrer">{H(person.get('link', 'Познакомиться в Instagram'))} <span aria-hidden="true">↗</span></a></article>'''
     highlights = ''.join(f'<a class="social-pill" href="{H(h["url"])}" target="_blank" rel="noopener noreferrer">{H(h["title"])} <span aria-hidden="true">↗</span></a>' for h in PEOPLE['highlights'])
-    return f'''<section class="sec" id="team"><div class="wrap team-layout"><div class="team-intro"><span class="tag">Люди VOYZ</span><h2 class="h2">У путешествия <span class="hl">есть лицо</span></h2><p class="body dim">Познакомьтесь с человеком, который стоит за VOYZ. Больше личных историй, отзывов и кадров с гостями — в нашем Instagram.</p><div class="social-pills">{highlights}</div></div><div class="team-cards">{cards}</div></div></section>'''
+    return f'''<section class="sec" id="team"><div class="wrap team-layout"><div class="team-intro"><span class="tag">Люди VOYZ</span><h2 class="h2">У путешествия <span class="hl">есть лицо</span></h2><p class="body dim">Познакомьтесь с людьми, которые стоят за VOYZ. Больше личных историй, отзывов и кадров с гостями — в нашем Instagram.</p><div class="social-pills">{highlights}</div></div><div class="team-cards">{cards}</div></div></section>'''
 
 def instagram_block(root):
     cards = ''.join(f'''<button type="button" class="social-post" data-video="{root}{H(p['video'])}" data-poster="{root}{H(p['image'])}" data-name="{H(p['title'])}" data-instagram="{H(p['url'])}" aria-label="{H(tt('Смотреть видео'))}: {H(tt(p['title']))}"><img src="{root}{H(p['image'])}" alt="{H(p['title'])}" width="360" height="640" loading="lazy"><span class="social-play" aria-hidden="true">▶</span><span class="social-post-label">{H(p['title'])}</span></button>''' for p in PEOPLE['posts'])
@@ -458,12 +464,11 @@ def page_tour(t):
 def page_privacy():
     R = rootfor(1)
     bc = crumbs([(tt('Главная'), page_url(LANG, '')), (tt('Политика конфиденциальности'), page_url(LANG, 'privacy/'))])
-    return head('Политика конфиденциальности — VOYZ Travel', 'Как мы обрабатываем данные из формы заявки.', R, [bc]) + header(R) + f'''<section class="phead ink"><div class="wrap prose"><h1 class="h2 long">Политика конфиденциальности</h1>
-<p class="body dim" style="margin-top:18px">Краткая редакция для работы формы заявки. Перед запуском сайта её нужно согласовать с юристом и дополнить реквизитами компании.</p>
-<h2 class="h3">Какие данные мы собираем</h2><p class="body">Имя, контакт для связи (Telegram, WhatsApp, телефон или почта), желаемый сезон поездки, число путешественников и комментарий — только то, что вы сами указали в форме заявки.</p>
-<h2 class="h3">Зачем</h2><p class="body">Чтобы связаться с вами, ответить на вопросы и подготовить программу и расчёт тура.</p>
-<h2 class="h3">Кому передаются данные</h2><p class="body">Мы не продаём и не передаём ваши данные третьим лицам, кроме случаев, когда это нужно для организации поездки (например, для оформления разрешений в пограничную зону) и только с вашего согласия.</p>
-<h2 class="h3">Как отозвать согласие</h2><p class="body">Напишите нам любым удобным способом — мы удалим ваши данные.</p></div></section>''' + footer(R)
+    def text(x): return H(x).replace('info@voyz.travel', '<a href="mailto:info@voyz.travel">info@voyz.travel</a>')
+    def part(x): return '<ul>' + ''.join(f'<li class="body">{text(i)}</li>' for i in x) + '</ul>' if isinstance(x, list) else f'<p class="body">{text(x)}</p>'
+    body = ''.join(f'<h2 class="h3">{H(sec[LANG][0])}</h2>' + ''.join(part(x) for x in sec[LANG][1]) for sec in PRIVACY['sections'])
+    return head('Политика конфиденциальности — VOYZ Travel', 'Какие данные мы получаем, зачем они нужны, сколько хранятся и как их удалить.', R, [bc]) + header(R) + f'''<section class="phead ink"><div class="wrap prose"><h1 class="h2 long">Политика конфиденциальности</h1>
+<p class="body dim" style="margin-top:18px">{H(PRIVACY['updated'][LANG])}</p>{body}</div></section>''' + footer(R)
 
 # ---------------- translation pass (RU -> EN) ----------------
 CYR = re.compile('[А-Яа-яЁё]')
