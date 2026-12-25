@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://volgintb-arch.github.io/voyz-travel-site/sitemap.xml
+Sitemap: https://tours.voyz.travel/sitemap.xml

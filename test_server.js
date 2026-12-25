@@ -30,7 +30,8 @@ const good = { name: 'Анна', contact: '@anna', tour: 'Grand Expedition', mon
     r = await get('/assets/site.css', { Range: 'bytes=2-5' }); assert.equal(r.status, 206); assert.equal((await r.arrayBuffer()).byteLength, 4);
     assert.equal((await get('/assets/site.css', { Range: 'bytes=999999999-' })).status, 416);
     assert.match((await get('/assets/site.css?v=1')).headers.get('cache-control'), /immutable/);
-    r = await post(good); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true });
+    r = await fetch(base + '/api/request', { method: 'POST', headers: { Origin: 'https://volgintb-arch.github.io' }, body: 'bad' }); assert.equal(r.headers.get('access-control-allow-origin'), 'https://volgintb-arch.github.io');
+    r = await post(good); assert.equal(r.headers.get('access-control-allow-origin'), null); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true });
     const [url, msg] = sent.pop(); assert.equal(url, '/botsecret-token/sendMessage'); assert.equal(msg.chat_id, '-5');
     assert.match(msg.text, /Имя: Анна\nКонтакт: @anna\nВыезд: Май\nЧеловек: 2\nПожелания: один\nдва/);
     for (const bad of ['bad', 'null', '[]', { name: 'x' }, { ...good, consent: '' }, { ...good, comment: 'x'.repeat(20000) }]) assert.equal((await post(bad)).status, 400);

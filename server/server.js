@@ -6,6 +6,8 @@ const http = require('http'), fs = require('fs'), path = require('path'), zlib =
 const ROOT = path.resolve(process.env.SITE_DIR || path.join(__dirname, 'public'));
 const PORT = Number(process.env.PORT || 3000);
 const API = process.env.TELEGRAM_API || 'https://api.telegram.org';
+// прежний адрес сайта: его форма тоже шлёт заявки сюда
+const OLD_SITE = 'https://volgintb-arch.github.io';
 const { BOT_TOKEN = '', CHAT_ID = '' } = process.env;
 const MAX_BODY = 16 * 1024, PER_IP = 5, IP_WINDOW = 10 * 60e3, PER_HOUR = 60;
 
@@ -110,6 +112,7 @@ async function telegram(method, payload) {
 }
 
 async function request(req, res) {
+  if (req.headers.origin === OLD_SITE) res.setHeader('Access-Control-Allow-Origin', OLD_SITE);
   let d;
   try { d = JSON.parse(await readBody(req)); } catch { return json(res, 400, false); }
   const name = line(d && d.name, 100), contact = line(d && d.contact, 200);
