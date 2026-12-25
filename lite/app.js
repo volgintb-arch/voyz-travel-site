@@ -1,7 +1,7 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const T = JSON.parse($('#data').textContent), NS = 'http://www.w3.org/2000/svg';
-let cur = T[0].slug, len = 0, path, car, stops = [];
+const T = JSON.parse($('#data').textContent);
+let cur = T[0].slug;
 const list = () => $(`.days[data-t="${cur}"]`);
 
 function pick(slug, scroll) {
@@ -11,35 +11,69 @@ function pick(slug, scroll) {
   draw();
   if (scroll) $('#program').scrollIntoView();
 }
-/* пунктир дороги змейкой между днями и машинка, которая едет по нему вместе с прокруткой */
+/* Пунктир дороги змейкой между днями и две машинки, которые едут по нему вслед за прокруткой. */
+const STEP = 8, GAP = 62, still = matchMedia('(prefers-reduced-motion:reduce)');
+let pts = [], knots = [], cars = [], pos = 0, last = 0, raf = 0, size = '';
 function draw() {
-  const box = list(), svg = $('svg', box), W = box.clientWidth, days = $$('.day', box), H = box.clientHeight, e = W < 800 ? 14 : 34;
+  const box = list(), svg = $('svg', box), W = box.clientWidth, H = box.clientHeight, e = W < 800 ? 14 : 34, path = $('path', svg);
+  size = W + 'x' + H;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const days = $$('.day', box), at = [];
   let d = `M${W / 2} 0`, side = 0;
-  days.forEach((x, i) => {
-    const t = x.offsetTop + 18, b = x.offsetTop + x.offsetHeight - 18, X = side ? W - e : e, r = Math.min(60, W / 6);
-    d += ` L${side ? X - r : X + r} ${t} Q${X} ${t} ${X} ${t + r} L${X} ${b - r} Q${X} ${b + 18} ${side ? X - r : X + r} ${b + 18}`;
+  const mark = () => { path.setAttribute('d', d); at.push(path.getTotalLength()); };
+  days.forEach(x => {
+    const t = x.offsetTop + 18, b = x.offsetTop + x.offsetHeight - 18, X = side ? W - e : e, r = Math.min(130, W / 5);
+    d += ` L${side ? X - r : X + r} ${t} Q${X} ${t} ${X} ${t + r}`; mark();
+    d += ` L${X} ${b - r}`; mark();
+    d += ` Q${X} ${b + 18} ${side ? X - r : X + r} ${b + 18}`;
     side ^= 1;
   });
-  d += ` L${W / 2} ${H}`;
-  path = $('path.r', svg); path.setAttribute('d', d); car = $('g', svg); len = path.getTotalLength();
-  move();
+  path.setAttribute('d', d + ` L${W / 2} ${H}`);
+  const len = path.getTotalLength();
+  pts = [];
+  for (let i = 0; i <= len + STEP; i += STEP) pts.push(path.getPointAtLength(Math.min(i, len)));
+  /* поворот между днями занимает заметный кусок прокрутки, иначе машинки перескакивают с края на край */
+  knots = [[0, 0]];
+  days.forEach((x, i) => {
+    const t = x.offsetTop, h = x.offsetHeight, c = Math.min(270, h * .33);
+    knots.push([t + (i ? c : 90), at[i * 2]], [t + h - c, at[i * 2 + 1]]);
+  });
+  knots.push([H, len]);
+  cars = $$('.car', box); pos = goal(); place(); marks();
 }
-function move() {
-  if (!path) return;
-  const box = list(), r = box.getBoundingClientRect(), y = innerHeight * .45 - r.top;
-  let a = 0, b = len;
-  for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (path.getPointAtLength(m).y < y) a = m; else b = m; }
-  const p = path.getPointAtLength(a), q = path.getPointAtLength(Math.min(len, a + 4)), an = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-  car.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${an})`);
-  car.style.display = y < 0 || y > box.clientHeight ? 'none' : '';
-  const days = $$('.day', box); let on = 0;
-  days.forEach((x, i) => { if (x.getBoundingClientRect().top < innerHeight * .5) on = i; });
+function goal() {
+  const y = innerHeight * .5 - list().getBoundingClientRect().top;
+  if (y <= 0) return 0;
+  for (let i = 1; i < knots.length; i++) {
+    const [y0, s0] = knots[i - 1], [y1, s1] = knots[i];
+    if (y <= y1) return s0 + (s1 - s0) * (y - y0) / (y1 - y0);
+  }
+  return knots.at(-1)[1];
+}
+function point(s) {
+  const k = Math.max(0, Math.min(s / STEP, pts.length - 1.001)), i = Math.floor(k), a = pts[i], b = pts[i + 1], t = k - i;
+  return [a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t];
+}
+function place() {
+  cars.forEach((c, i) => {
+    const s = 36 + pos + GAP * (1 - i), [x, y] = point(s), [x0, y0] = point(s - 34), [x1, y1] = point(s + 34);
+    c.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${Math.atan2(y1 - y0, x1 - x0).toFixed(4)}rad)`;
+  });
+}
+function frame(now) {
+  const g = goal(), dt = last ? Math.min(50, now - last) : 16;
+  last = now;
+  pos = still.matches ? g : pos + (g - pos) * (1 - Math.exp(-dt / 300));
+  if (Math.abs(g - pos) < .3) { pos = g; raf = 0; last = 0; } else raf = requestAnimationFrame(frame);
+  place();
+}
+function marks() {
+  let on = 0;
+  $$('.day', list()).forEach((x, i) => { if (x.getBoundingClientRect().top < innerHeight * .5) on = i; });
   $$(`.tabs[data-t="${cur}"] a`).forEach((x, i) => { x.classList.toggle('on', i === on); });
 }
-let tick;
-addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; move(); }); }, { passive: true });
-new ResizeObserver(draw).observe(document.body);
+addEventListener('scroll', () => { marks(); if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+new ResizeObserver(() => { const b = list(); if (b.clientWidth + 'x' + b.clientHeight !== size) draw(); }).observe(document.body);
 
 const f = $('#form'), v = $('#vid');
 function dates() {
