@@ -111,4 +111,12 @@ python audit.py
 
 ### Политика и реквизиты
 
-Текст политики (RU и EN) лежит в `data/privacy.json`, реквизиты ИП для подвала — в `data/company.json`. Раздел 3 политики описывает форму в демо-режиме: при заполнении `formEndpoint` его и раздел 5 нужно обновить в тот же день.
+Текст политики (RU и EN) лежит в `data/privacy.json`, реквизиты ИП для подвала — в `data/company.json`. Разделы 2, 3 и 5 описывают, как работают форма и сервер: меняете их, меняйте и текст.
+
+### Сервер и заявки
+
+Сайт работает на https://tours.voyz.travel, на одном сервере с BERIMO. `server/server.js` раздаёт страницы и пересылает заявки в Telegram-бот, `node test_server.js` его проверяет. Установка и обновление: `deploy/install.sh`; ключ бота лежит только на сервере в `/opt/voyz-tours/.env`. Домен подключает прокси из репозитория `finance-saas` (D-306). После слияния в `main` сервер нужно обновить:
+
+```bash
+git -C /opt/voyz-tours-src pull --ff-only && bash /opt/voyz-tours-src/deploy/install.sh
+```

@@ -10,7 +10,7 @@ H = html.escape
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------- launch settings (change these when the real domain goes live) ----------------
-SITE_URL = 'https://volgintb-arch.github.io/voyz-travel-site'   # no trailing slash; e.g. 'https://voyz.ru'
+SITE_URL = 'https://tours.voyz.travel'   # no trailing slash; e.g. 'https://voyz.ru'
 INDEXABLE = False        # False = preview: pages carry noindex. Set True when the site is ready for search engines.
 VERIFY = {'google-site-verification': '', 'yandex-verification': '', 'msvalidate.01': ''}   # paste verification codes here
 BRAND = 'VOYZ Travel'
