@@ -12,9 +12,191 @@
     "height": 950
   },
   {
+    "key": "kelsuu",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/033_slide_15.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "kel_v",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/008_slide_04.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "kel_sit",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/026_slide_12.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "kel_camp",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/025_slide_11.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "rider",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/031_slide_15.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "kok_walk",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/011_slide_05.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "issyk",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/010_slide_04.jpeg",
+    "width": 1701,
+    "height": 1215
+  },
+  {
+    "key": "altyn",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/004_slide_04.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "altyn_camp",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/013_slide_06.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "altyn_horse",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/012_slide_06.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "alakul",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/015_slide_06.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "jeti",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/017_slide_07.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "jeti_falls",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/016_slide_07.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "skazka",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/019_slide_08.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "barskoon",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/020_slide_08.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
     "key": "aksai",
-    "source": "stills/aksai.jpg",
-    "width": 1920,
-    "height": 950
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/019_slide_10.jpeg",
+    "width": 2000,
+    "height": 1500
+  },
+  {
+    "key": "aksai_ridge",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/023_slide_10.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "aksai_b",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/022_slide_10.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "aksai_dusk",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Своим путём/023_slide_11.jpeg",
+    "width": 2000,
+    "height": 1500
+  },
+  {
+    "key": "song_yurts",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/028_slide_13.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "song_evening",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/030_slide_14.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "song_riders",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/020_slide_11.jpeg",
+    "width": 2000,
+    "height": 1728
+  },
+  {
+    "key": "song_horse",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/021_slide_12.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "song_sunset",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/006_slide_04.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "kalmak",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/023_slide_12.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "road",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/022_slide_12.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "kemin",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Своим путём/025_slide_12.jpeg",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "key": "eagle",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Своим путём/021_slide_10.jpeg",
+    "width": 1620,
+    "height": 1371
+  },
+  {
+    "key": "yurt_frame",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Своим путём/022_slide_10.jpeg",
+    "width": 801,
+    "height": 438
+  },
+  {
+    "key": "group",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/040_slide_16.jpeg",
+    "width": 1023,
+    "height": 1364
+  },
+  {
+    "key": "home-kelsuu",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Grand Expedition/008_slide_04.jpeg"
+  },
+  {
+    "key": "cta-sunset",
+    "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/006_slide_04.jpeg"
   }
 ]
