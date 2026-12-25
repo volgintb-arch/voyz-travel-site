@@ -1,7 +1,7 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const T = JSON.parse($('#data').textContent);
-let cur = T[0].slug;
+const D = JSON.parse($('#data').textContent), T = D.tours;
+let cur = (T.find(t => t.slug === new URLSearchParams(location.search).get('tour')) || T[0]).slug;
 const list = () => $(`.days[data-t="${cur}"]`);
 
 function pick(slug, scroll) {
@@ -78,11 +78,12 @@ new ResizeObserver(() => { const b = list(); if (b.clientWidth + 'x' + b.clientH
 const f = $('#form'), v = $('#vid');
 function dates() {
   const t = T.find(t => t.name === f.querySelector('[name=tour]').value);
-  $('[name=month]', f).replaceChildren(...['Пока не знаю', ...t.when].map(x => new Option(x, x)));
+  $('[name=month]', f).replaceChildren(...[D.any, ...t.when].map(x => new Option(x, x)));
 }
 function openForm(date) {
   $('[name=tour]', f).value = T.find(t => t.slug === cur).name; dates();
   if (date) $('[name=month]', f).value = date;
+  $('form', f).classList.remove('sent'); $('.ok', f).hidden = $('.bad', f).hidden = true;
   f.showModal();
 }
 document.addEventListener('click', e => {
@@ -94,7 +95,18 @@ document.addEventListener('click', e => {
 });
 v.addEventListener('close', () => { const m = $('video', v); m.pause(); m.removeAttribute('src'); });
 $('[name=tour]', f).addEventListener('change', dates);
-$('form', f).addEventListener('submit', e => { e.preventDefault(); $('.ok', f).hidden = false; });
+$('form', f).addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, b = $('[type=submit]', form), ok = $('.ok', f), bad = $('.bad', f);
+  b.disabled = true; ok.hidden = bad.hidden = true;
+  try {
+    /* text/plain, чтобы заявка уходила и с копии сайта на другом адресе без предварительного запроса */
+    const r = await fetch('https://tours.voyz.travel/api/request', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), page: location.href }) });
+    if (!r.ok || !(await r.json()).ok) throw 0;
+    ok.hidden = false; form.classList.add('sent');
+  } catch { bad.hidden = false; }
+  b.disabled = false;
+});
 pick(cur);
 document.fonts.ready.then(draw);
 }

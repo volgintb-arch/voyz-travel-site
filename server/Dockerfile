@@ -2,12 +2,12 @@
 FROM node:22-alpine
 WORKDIR /app
 COPY server/server.js ./
-COPY index.html 404.html favicon.ico favicon.svg robots.txt sitemap.xml site.webmanifest ./public/
-COPY assets ./public/assets
-COPY app ./public/app
-COPY en ./public/en
-COPY privacy ./public/privacy
-COPY tours ./public/tours
+# Готовые страницы: python lite/build.py
+COPY new ./public
+COPY 404.html favicon.ico favicon.svg robots.txt ./public/
+COPY assets/social ./public/assets/social
+COPY assets/og ./public/assets/og
+COPY assets/icons ./public/assets/icons
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

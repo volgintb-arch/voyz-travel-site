@@ -115,6 +115,10 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:50%;background:var(--alt);font-size:24px;line-height:1;z-index:2}
 #vid video{height:min(86svh,900px);width:auto;max-width:96vw;border-radius:var(--r);background:#000}
 .ok{background:var(--lime);border-radius:14px;padding:14px;font-weight:700}
+.bad{background:#ffe3cd;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}.sent>.btn{display:none}.btn:disabled{opacity:.5}
+.lang{display:flex;gap:4px;font-weight:800;font-size:14px}.lang a{text-decoration:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:99px}.lang [aria-current]{background:#0b1619b0}
+/* политика */
+.ph0{background:var(--ink);color:#fff}.ph0 .lang [aria-current]{background:#ffffff26}.doc{max-width:800px;padding:clamp(40px,6vw,80px) 0}.doc h1{font-size:clamp(26px,5vw,60px)}.doc h2{font-size:26px;margin:38px 0 12px}.doc p{margin:12px 0}.doc li{margin:8px 0}.doc .btn{margin-top:30px}
 @media(max-width:800px){
  .autos{margin-inline:8px;grid-template-columns:1fr}.sun{top:-34%}.bot a{display:none}
 
@@ -129,3 +133,4 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 }
 @media(max-width:480px){.tk .n{flex-wrap:wrap}.tk .n .s{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(max-height:660px){#form form{padding:16px 18px;gap:7px}#form h2{font-size:27px}#form input:not([type=checkbox]),#form select{min-height:44px}#form .btn{min-height:48px}#form label{gap:2px}}
