@@ -55,7 +55,7 @@ p{margin:0}[hidden]{display:none!important}
 .tabs a.on{background:var(--lime);color:var(--ink)}
 .days{position:relative;padding:10px 16px 0}
 .days>svg:not(.car){position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
-.days path.r{fill:none;stroke:#10141640;stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}
+.days path.r{fill:none;stroke:#7f8b8c;stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}
 .day{border-radius:var(--r);padding:clamp(56px,7vw,96px) clamp(22px,5vw,80px)}
 .day:nth-of-type(even){background:var(--alt)}
 .day>div{max-width:1140px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,76px);align-items:center}
@@ -67,6 +67,21 @@ p{margin:0}[hidden]{display:none!important}
 .ph .s{position:absolute;left:4px;top:calc(100% - 34px);font-size:clamp(25px,2.4vw,33px);max-width:50%}
 .day:nth-of-type(even) .ph .s{left:auto;right:4px}
 .car{position:absolute;left:-24px;top:-17px;z-index:3;pointer-events:none;will-change:transform}
+/* цвета дней взяты из самих мест: озеро, песок, луга */
+.days{display:grid;gap:14px}.days>svg{margin:0}
+.day:nth-of-type(4n+2){background:#d9eef3}.day:nth-of-type(4n){background:#ffe3cd}.day:nth-of-type(4n+3){background:#eaf5cf}
+.day.dark{background:var(--ink);margin:0;border-radius:var(--r);padding:clamp(56px,7vw,96px) clamp(22px,5vw,80px)}.day.dark h3{color:var(--lime);font-size:clamp(42px,6vw,84px)}
+.day p.t+p.t{margin-top:16px}
+.ph.n2 .b{width:43%}.day .ph.n2 .b:nth-child(2){right:auto;left:-12px;transform:rotate(-5deg)}.day .ph.n2 .b:nth-child(3){left:auto;right:-12px;transform:rotate(5deg)}
+.ph.n2{padding-bottom:104px}.ph.n2 .b{bottom:58px}.ph.n2 .s,.day:nth-of-type(even) .ph.n2 .s{left:0;right:0;top:auto;bottom:0;margin:auto;width:max-content;max-width:100%}
+.day.dark .b{background:var(--lime)}
+.sun{position:absolute;width:clamp(54px,8vw,120px);right:1%;top:-9%}.mid{position:relative}
+.bot a{text-decoration:none;border-radius:99px;background:#0b1619b0;padding:10px 20px}
+.autos{margin:clamp(60px,8vw,110px) 16px 0;background:#d9eef3;border-radius:var(--r);padding:clamp(50px,6vw,84px) clamp(22px,5vw,80px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center}
+.autos h2{margin:14px 0 20px;font-size:clamp(38px,4.8vw,68px)}.autos p+p{margin-top:16px}.autos .s{font-size:36px;margin-top:28px}.autos svg{width:100%;height:auto;border-radius:22px;background:#bfe3ec}
+.guide .k{margin:0 0 12px!important;color:var(--lime)!important}
+.tk .n{position:relative;padding-right:92px!important}.tk .n .s{max-width:230px}.tk .n:after{content:"";position:absolute;right:30px;top:26px;bottom:26px;width:34px;background:repeating-linear-gradient(#101416 0 3px,transparent 3px 6px,#101416 6px 7px,transparent 7px 11px,#101416 11px 16px,transparent 16px 18px)}
+.intro p+p{margin-top:16px}
 /* видео */
 .dark{background:var(--ink);color:#fff;border-radius:var(--r) var(--r) 0 0;margin-top:clamp(60px,8vw,110px);padding:clamp(70px,8vw,110px) 0}
 .c{text-align:center}
@@ -83,7 +98,7 @@ p{margin:0}[hidden]{display:none!important}
 .tk{width:min(860px,100%);margin:auto;color:var(--ink)}
 .tk>div{border-radius:var(--r);padding:clamp(26px,4vw,46px)}
 .tk .n{background:var(--lime);display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:3px dashed var(--ink)}
-.tk .n strong{display:block;font:700 clamp(46px,7.4vw,86px)/1.1 Oswald,sans-serif;white-space:nowrap}
+.tk .n strong{display:block;font:700 clamp(44px,6vw,72px)/1.1 Oswald,sans-serif;white-space:nowrap}
 .tk .n .s{border:3px solid;border-radius:14px;padding:12px 18px;font-size:clamp(24px,3vw,34px);text-align:center;transform:rotate(-7deg)}.tk .n .s:after{display:none}
 .tk .i{background:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:40px}.tk h4{font:700 27px/1.1 Oswald,sans-serif;text-transform:uppercase;margin:0 0 16px}
 .tk ul{list-style:none;margin:0;padding:0}.tk .i li{padding:11px 0 11px 30px;border-bottom:1px solid #0001;position:relative;line-height:1.45}
@@ -101,13 +116,15 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 #vid video{height:min(86svh,900px);width:auto;max-width:96vw;border-radius:var(--r);background:#000}
 .ok{background:var(--lime);border-radius:14px;padding:14px;font-weight:700}
 @media(max-width:800px){
+ .autos{margin-inline:8px;grid-template-columns:1fr}.sun{top:-34%}.bot a{display:none}
+
  body{font-size:16px}.top nav{display:none}.hero{min-height:min(92svh,760px)}
  .bot span:last-child:not(:first-child){display:none}
  .intro{grid-template-columns:1fr;gap:44px}.pols{height:74vw}.pol .s{font-size:27px}.pol+.pol{padding-bottom:46px}.mid .s{margin-top:-.2em}
  .pick{grid-template-columns:1fr;gap:20px}.pc{aspect-ratio:1.12;padding:22px}
  .bar{display:block;margin:0 8px}.bar .k{margin-top:10px}.tabs{margin:0 8px;padding:7px 8px}.tabs a span{display:none}.days{padding:10px 8px 0}
  .day{padding:52px 18px 56px}.day>div{grid-template-columns:1fr;gap:34px}.day:nth-of-type(even) .ph{order:0}
- .ph .b{right:-4px}.day:nth-of-type(even) .ph .b{left:-4px}
+ .ph .b{right:-4px}.day:nth-of-type(even) .ph .b{left:-4px}.day .ph.n2 .b:nth-child(2){left:-4px}.day .ph.n2 .b:nth-child(3){right:-4px}
  .reel{flex-basis:62vw}.guide{grid-template-columns:1fr;gap:28px}.tk .i{grid-template-columns:1fr}.tk .n .s{position:relative}
 }
 @media(max-width:480px){.tk .n{flex-wrap:wrap}.tk .n .s{margin-left:auto}}
