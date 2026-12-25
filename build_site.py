@@ -99,25 +99,25 @@ def header(root, cur=''):
 <div class="hlang">{sw}</div></div></header>'''
 
 SEASON = load('data/season2027.json')
+COMMENT_HINT = 'Что важно для вас в поездке: опыт, дети, сроки, вопросы'
 def form(tour_name='', idp='f', source='page', root=''):
     _pid = {w: pr['id'] for pr in SEASON['programs'] for w in pr['when']}
     months = ''.join('<optgroup label="%s">%s</optgroup>' % (H(m['name']), ''.join(f'<option data-prog="{_pid.get(d, "")}">{H(d)} · {H(n)}</option>' for d, n, _ in m['starts'])) for m in SEASON['months']) + ''.join(f'<option>{m}</option>' for m in ['Другие даты или свой маршрут', 'Пока не знаю'])
     people = ''.join(f'<option>{p}</option>' for p in [*map(str, range(1, GROUP_MAX + 1)), 'Больше %d' % GROUP_MAX])
     return f'''<form class="form" data-request data-tour="{H(tour_name)}" data-source="{source}" novalidate>
-<div class="fields" style="display:flex;flex-direction:column;gap:16px">
+<div class="fields">
 <div class="two"><div class="field"><label for="{idp}n">Как вас зовут</label><input id="{idp}n" name="name" autocomplete="name" placeholder="Имя" required></div>
 <div class="field"><label for="{idp}c">Как с вами связаться</label><input id="{idp}c" name="contact" autocomplete="tel" placeholder="Telegram или телефон" required></div></div>
 <div class="two"><div class="field"><label for="{idp}m">Какой выезд</label><select id="{idp}m" name="month"><option value="">Выберите даты</option>{months}</select></div>
 <div class="field"><label for="{idp}p">Сколько вас человек</label><select id="{idp}p" name="people"><option value="">Выберите</option>{people}</select></div></div>
-<div class="field"><label for="{idp}t">Пожелания</label><textarea id="{idp}t" name="comment" placeholder="Что важно для вас в поездке: опыт, дети, сроки, вопросы"></textarea></div>
+<div class="field"><label for="{idp}t">Пожелания</label><textarea id="{idp}t" name="comment" placeholder="{COMMENT_HINT}"></textarea></div>
 <label class="consent"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных и с <a href="{root}{PFX}privacy/">политикой конфиденциальности</a></span></label>
 <button class="btn" type="submit">Получить программу и расчёт <span class="arrow">→</span></button>
 </div><div class="ok" role="status"></div></form>'''
 
 def modal(root, tour=''):
     return f'''<div class="modal" role="dialog" aria-modal="true" aria-label="Заявка"><div class="box"><button class="close" aria-label="Закрыть">×</button>
-<p class="tag" style="margin-bottom:18px">Заявка</p><h2 class="h2" style="font-size:clamp(26px,calc(3.4*var(--vw)),40px);margin-bottom:12px">Расскажем всё <span class="hl">и посчитаем</span></h2>
-<p class="body dim" style="margin-bottom:24px">Оставьте контакты — вернёмся с программой и расчётом под вашу группу и даты.</p>{form(tour, 'm', 'modal', root)}</div></div>'''
+<h2 class="h2">Подобрать тур</h2>{form(tour, 'm', 'modal', root).replace(COMMENT_HINT, 'Опыт, дети, сроки').replace('Выберите даты', 'Выберите').replace('Получить программу и расчёт', 'Отправить заявку')}</div></div>'''
 
 TAB_ICONS = {
     'home': '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -215,9 +215,9 @@ def request_block(tour_name, root, idp='r', cls='light white'):
     return ctaband(root) + f'''<section class="sec {cls}" id="request"><div class="wrap req"><div class="side stack" style="--gap:22px"><span class="tag">Заявка</span>
 <h2 class="h2">Хотите поехать? <br class="dbr"><span class="hl">Давайте поговорим</span></h2>
 <p class="body dim">Оставьте контакты — вернёмся с программой и расчётом под вашу группу и даты. Если пока сомневаетесь, тоже напишите: расскажем, подходит ли вам такой формат.</p>
-<div class="card"><p class="h3" style="margin-bottom:8px">Что будет дальше</p><p class="body dim" style="font-size:16px">Мы свяжемся с вами, ответим на вопросы и пришлём программу с расчётом. Состав услуг и стоимость согласовываем отдельно.</p></div>
 <div class="contact-btns" data-if-contacts><a class="btn ghost sm" data-contact="telegram" data-topic="{H(tour_name)}" hidden>Telegram</a><a class="btn ghost sm" data-contact="whatsapp" data-topic="{H(tour_name)}" hidden>WhatsApp</a><a class="btn ghost sm" data-contact="phone" hidden>Позвонить</a><a class="btn ghost sm" data-contact="email" data-topic="{H(tour_name)}" hidden>Написать</a></div></div>
-<div>{form(tour_name, idp, 'section', root)}</div></div></section>'''
+<div class="side stack" style="--gap:22px"><div class="card"><p class="h3" style="margin-bottom:8px">Что будет дальше</p><p class="body dim" style="font-size:16px">Мы свяжемся с вами, ответим на вопросы и пришлём программу с расчётом. Состав услуг и стоимость согласовываем отдельно.</p></div>
+<div><a class="btn dark" href="#request" data-open-form="section">Подобрать тур <span class="arrow">→</span></a></div></div></div></section>'''
 
 VIDEOS = {'home': None, 'grand-expedition': None, 'put-karavanov': 'song', 'vesna-issyk-kul': 'jeti', 'osen-son-kul': 'serp'}
 

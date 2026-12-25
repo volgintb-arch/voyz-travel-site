@@ -48,7 +48,7 @@
 
   // modal
   var modal = $('.modal');
-  function openModal(src) { if (!modal) return; var f = $('form', modal); if (f && src) f.dataset.source = src; modal.classList.add('open'); document.body.style.overflow = 'hidden'; var i = $('input', modal); if (i) setTimeout(function () { i.focus(); }, 50); }
+  function openModal(src) { if (!modal) return; var f = $('form', modal); if (f && src) f.dataset.source = src; if (f) f.classList.remove('sent'); modal.classList.add('open'); document.body.style.overflow = 'hidden'; var i = matchMedia('(pointer: coarse)').matches ? null : $('input', modal); if (i) setTimeout(function () { i.focus(); }, 50); }
   function closeModal() { if (!modal) return; modal.classList.remove('open'); document.body.style.overflow = ''; }
   $$('[data-open-form]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openModal(b.getAttribute('data-open-form')); }); });
   if (modal) { modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); }); $('.close', modal).addEventListener('click', closeModal); }
@@ -85,9 +85,13 @@
         var cp = $('[data-copy]', form); if (cp) cp.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { cp.textContent = S.copied; }).catch(function () { cp.textContent = S.manual; }); });
       };
       if (C.formEndpoint) {
-        fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
-          .then(function (r) { if (!r.ok) throw 0; done(true); })
-          .catch(function () { alert(S.fail); });
+        // text/plain keeps the request "simple": Google Apps Script does not answer CORS preflight
+        var btn = $('[type=submit]', form); btn.disabled = true;
+        fetch(C.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (r) { if (r && r.ok === false) throw 0; done(true); })
+          .catch(function () { alert(S.fail); })
+          .then(function () { btn.disabled = false; });
       } else { try { var q = JSON.parse(localStorage.getItem('voyz_requests') || '[]'); q.push(d); localStorage.setItem('voyz_requests', JSON.stringify(q)); } catch (x) {} done(false); }
     });
   });
