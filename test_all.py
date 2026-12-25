@@ -11,8 +11,8 @@ def run():
     def check(ok, message):
         if not ok: problems.append(message); print('FAIL:', message, flush=True)
     tours = active_tours(); grand = next(t for t in tours if t['slug']=='grand-expedition')
-    check((grand['group_min'],grand['group_max'])==(6,12), 'Group bounds in tour data')
-    check(['6–12','человек в группе'] in grand['facts'], 'Grand Expedition group must be 6–12')
+    check((grand['group_min'],grand['group_max'])==(6,8), 'Group bounds in tour data')
+    check(['6–8','человек в группе'] in grand['facts'], 'Grand Expedition group must be 6–8')
     check([d['n'] for d in grand['days']]==list(range(1,9)), 'Eight ordered days required')
     paths=active_paths()
     with site_server() as base, sync_playwright() as p:
@@ -49,7 +49,7 @@ def run():
                     check(page.locator('#instagram button[data-video]').count()==len(REELS),tag+': playable Reels')
                     check(page.locator('#instagram').count()==1 and page.locator('#reel').count()==0,tag+': duplicate video section')
                     options=page.locator('form[data-request]').first.locator('[name=people] option').all_text_contents()
-                    check(all(str(i) in options for i in range(1,13)),tag+': group options 1–12')
+                    check(all(str(i) in options for i in range(1,9)),tag+': group options 1–8')
                 print('PASS page',tag,flush=True)
         xml=ET.fromstring(ctx.request.get(base+'/sitemap.xml').body());locs=[e.text for e in xml.findall('{*}url/{*}loc')]
         prefix=urlsplit(info['canon']).path.split('/en/')[0].rstrip('/')
@@ -58,9 +58,9 @@ def run():
         for lang in ('','en/'):
             page.goto(base+'/'+lang,wait_until='domcontentloaded');page.locator('.hdr [data-open-form=header]').click();form=page.locator('.modal form')
             form.locator('[type=submit]').click();check(form.locator('.bad').count()>=3,lang+': validation')
-            form.locator('[name=name]').fill('Test VOYZ');form.locator('[name=contact]').fill('test@example.invalid');form.locator('[name=people]').select_option('12');form.locator('[name=month]').select_option(index=1);form.locator('[name=consent]').check()
+            form.locator('[name=name]').fill('Test VOYZ');form.locator('[name=contact]').fill('test@example.invalid');form.locator('[name=people]').select_option('8');form.locator('[name=month]').select_option(index=1);form.locator('[name=consent]').check()
             page.evaluate("window.VOYZ_CONFIG.formEndpoint=''");form.locator('[type=submit]').click()
-            check(form.locator('[data-copy]').count()==1,lang+': demo copy button');check(page.evaluate("JSON.parse(localStorage.getItem('voyz_requests')).at(-1).people")=='12',lang+': request group')
+            check(form.locator('[data-copy]').count()==1,lang+': demo copy button');check(page.evaluate("JSON.parse(localStorage.getItem('voyz_requests')).at(-1).people")=='8',lang+': request group')
             page.keyboard.press('Escape');page.locator('.hdr [data-open-form=header]').click()
             page.evaluate("window.VOYZ_CONFIG.formEndpoint='https://voyz-form.example.invalid/request'")
             page.route('https://voyz-form.example.invalid/request',lambda route:route.fulfill(status=200,json={'ok':True},headers={'Access-Control-Allow-Origin':'*'}))

@@ -29,7 +29,7 @@ for t in TOURS:
     t.setdefault('organization_note', DEF['organization_note'])
     if t['slug'] != 'grand-expedition': t['faq'] = t['faq'] + DEF['faq_common']
 G = TOURS[0]                       # flagship tour (home hero, map)
-GROUP_MIN, GROUP_MAX = G.get('group_min', 6), G.get('group_max', 12)
+GROUP_MIN, GROUP_MAX = G.get('group_min', 6), G.get('group_max', 8)
 MULTI = False  # каталог строится по сезону (data/season2027.json), старые блоки «туры на весь год» не нужны
 _UNUSED_MULTI = len(TOURS) > 1             # blocks that compare several tours appear only when there are several
 MONTHS = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек']
@@ -38,7 +38,7 @@ SEASONS = [('spring', 'Весна'), ('summer', 'Лето'), ('autumn', 'Осе�
 # per-build state (set in build())
 LANG, PFX, CUR = 'ru', '', {'path': '', 'og': 'home', 'ld': []}
 
-def img(k, size='l', root=''): return '%sassets/img/%s-%s.webp?v=photos-20261105' % (root, k, size)
+def img(k, size='l', root=''): return '%sassets/img/%s-%s.webp?v=photos-20261225' % (root, k, size)
 def tour_url(t, root): return '%s%stours/%s/' % (root, PFX, t['slug'])
 def rootfor(depth): return '../' * (depth + (1 if LANG == 'en' else 0))
 def tt(s): return EN.get(s, s) if LANG == 'en' else s        # translate a plain string at build time
@@ -204,7 +204,7 @@ def faq_block(items):
     return '<div class="faq">' + ''.join(f'<details><summary><span class="q">{H(q)}</span></summary><p>{H(a)}</p></details>' for q, a in items) + '</div>'
 
 def ctaband(root=''):
-    return f'''<section class="sec ctaband" style="background-image:url({root}assets/img/cta-original-sunset.webp);background-size:cover;background-position:50% 85%"><div class="wrap"><h2 class="h2">Выберите сезон. <span class="hl">Остальное мы подскажем.</span></h2><a class="btn" href="#request" data-open-form="cta-band">Подобрать тур <span class="arrow">→</span></a></div></section>'''
+    return f'''<section class="sec ctaband" style="background-image:url({root}assets/img/cta-sunset.webp);background-size:cover;background-position:50% 85%"><div class="wrap"><h2 class="h2">Выберите сезон. <span class="hl">Остальное мы подскажем.</span></h2><a class="btn" href="#request" data-open-form="cta-band">Подобрать тур <span class="arrow">→</span></a></div></section>'''
 
 def request_block(tour_name, root, idp='r', cls='light white'):
     return ctaband(root) + f'''<section class="sec {cls}" id="request"><div class="wrap req"><div class="side stack" style="--gap:22px"><span class="tag">Заявка</span>
@@ -217,7 +217,7 @@ def request_block(tour_name, root, idp='r', cls='light white'):
 VIDEOS = {'home': None, 'grand-expedition': None, 'put-karavanov': 'song', 'vesna-issyk-kul': 'jeti', 'osen-son-kul': 'serp'}
 
 def home_background(root):
-    return f'''<div class="bg photo-motion"><picture><source media="(max-width:700px)" srcset="{root}assets/img/home-alakul-mobile.webp"><img src="{root}assets/img/home-alakul-2560.webp" srcset="{root}assets/img/home-alakul-1920.webp 1920w, {root}assets/img/home-alakul-2560.webp 2560w, {root}assets/img/home-alakul-3840.webp 3840w" sizes="100vw" width="5472" height="3648" alt="Озеро Ала-Куль среди вершин Тянь-Шаня" fetchpriority="high" decoding="async"></picture></div>'''
+    return f'''<div class="bg photo-motion"><picture><source media="(max-width:700px)" srcset="{root}assets/img/home-kelsuu-mobile.webp"><img src="{root}assets/img/home-kelsuu-1920.webp" srcset="{root}assets/img/home-kelsuu-1280.webp 1280w, {root}assets/img/home-kelsuu-1920.webp 1920w, {root}assets/img/home-kelsuu-3024.webp 3024w" sizes="100vw" width="3024" height="2016" alt="Озеро Кель-Суу между отвесными скалами" fetchpriority="high" decoding="async"></picture></div>'''
 def hero_bg(img_key, pos, alt, root, vkey=None):
     im = f'<img src="{img(img_key, "l", root)}" alt="{H(alt)}" style="object-position:{pos}" fetchpriority="high">'
     if not vkey: return f'<div class="bg">{im}</div>'
@@ -234,14 +234,14 @@ def yplate(root):
     return f'<section class="yplate" aria-label="Сезоны"><div class="ylab"><span>Туры на весь год</span></div><div class="yrow">{cells}</div></section>'
 
 PLACES = [
-    ('kel_v', 'Кель-Суу', 'пограничная зона', 'a', ['kel_v', 'kel_arch']),
-    ('issyk', 'Иссык-Куль', 'Тянь-Шань', 's', ['issyk', 'issyk_n']),
-    ('kok', 'Кок-Мойнок', 'каньоны', 's', ['kok', 'kok_pano']),
-    ('song_sunset', 'Сон-Куль', 'юрты и жайлоо', 'w', ['song_sunset', 'songkul', 'song_riders', 'song_rider']),
-    ('jeti_horses', 'Джети-Огуз', 'красные скалы', 'w', ['jeti_horses', 'jeti']),
-    ('skazka', 'Каньон Сказка', 'красные скалы', 't', ['skazka', 'skazka-detail', 'skazka-aerial']),
-    ('aksai', 'Ак-Сай', 'каньоны', 't', ['aksai', 'aksai_b', 'aksai_dusk']),
-    ('serp', 'Перевал 33 попугая', 'серпантин', 'w', ['serp']),
+    ('kel_v', 'Кель-Суу', 'пограничная зона', 'a', ['kel_v', 'kelsuu', 'kel_sit', 'kel_camp']),
+    ('issyk', 'Иссык-Куль', 'Тянь-Шань', 's', ['issyk']),
+    ('kok_walk', 'Кок-Мойнок', 'каньоны', 's', ['kok_walk', 'kok']),
+    ('song_horse', 'Сон-Куль', 'юрты и жайлоо', 'w', ['song_horse', 'song_riders', 'song_yurts', 'song_sunset', 'song_evening']),
+    ('jeti', 'Джети-Огуз', 'красные скалы', 'w', ['jeti', 'jeti_falls']),
+    ('skazka', 'Каньон Сказка', 'красные скалы', 't', ['skazka']),
+    ('aksai_ridge', 'Ак-Сай', 'каньоны', 't', ['aksai_ridge', 'aksai', 'aksai_b', 'aksai_dusk']),
+    ('altyn_camp', 'Алтын-Арашан', 'горная долина', 'w', ['altyn_camp', 'altyn', 'altyn_horse']),
 ]
 def gal(p, root):
     k, n, a, c, imgs = p
@@ -252,10 +252,10 @@ def why_block(why, root):
     seasons = ''.join(f'<span class="sp sp-{k}"><b>{n}</b></span>' for k, n, _ in SEAS_TXT) if MULTI else splates(G)
     chips = ''.join(f'<span class="wc">{x}</span>' for x in ('Долгие переезды', 'Конные участки', 'Пешие участки', 'Погода'))
     return f'''<div class="bento">
-<div class="bx b1 rv"><img src="{img('altyn_yurts', 'l', root)}" alt="" loading="lazy"><div class="in"><div class="big">6–12</div><span class="lab">человек в группе</span><h3 class="h3">{t1}</h3><p>{p1}</p></div></div>
-<div class="bx b2 rv"><img src="{img('serp', 'l', root)}" alt="" loading="lazy"><div class="in"><div class="big">4×4</div><h3 class="h3">{t2}</h3><p>{p2}</p></div></div>
-<div class="bx b3 rv"><div class="collage"><img src="{img('tulip', 'm', root)}" alt="" loading="lazy"><img src="{img('alakul2', 'm', root)}" alt="" loading="lazy"><img src="{img('songkul', 'm', root)}" alt="" loading="lazy"><img src="{img('bars_fall', 'm', root)}" alt="" loading="lazy"></div><div class="in"><div class="big">{"12" if MULTI else "3"}</div><h3 class="h3">{t3}</h3><p>{p3}</p><div class="sps">{seasons}</div></div></div>
-<div class="bx b4 rv"><img src="{img('ala_trail', 'l', root)}" alt="" loading="lazy"><div class="in"><h3 class="h3">{t4}</h3><p>{p4}</p><div class="wcs">{chips}</div></div></div></div>'''
+<div class="bx b1 rv"><img src="{img('group', 'l', root)}" alt="" style="object-position:50% 12%" loading="lazy"><div class="in"><div class="big">6–8</div><span class="lab">человек в группе</span><h3 class="h3">{t1}</h3><p>{p1}</p></div></div>
+<div class="bx b2 rv"><img src="{img('road', 'l', root)}" alt="" loading="lazy"><div class="in"><div class="big">4×4</div><h3 class="h3">{t2}</h3><p>{p2}</p></div></div>
+<div class="bx b3 rv"><div class="collage"><img src="{img('kel_v', 'm', root)}" alt="" loading="lazy"><img src="{img('alakul', 'm', root)}" alt="" loading="lazy"><img src="{img('song_sunset', 'm', root)}" alt="" loading="lazy"><img src="{img('kel_camp', 'm', root)}" alt="" loading="lazy"></div><div class="in"><div class="big">{"12" if MULTI else "3"}</div><h3 class="h3">{t3}</h3><p>{p3}</p><div class="sps">{seasons}</div></div></div>
+<div class="bx b4 rv"><img src="{img('rider', 'l', root)}" alt="" loading="lazy"><div class="in"><h3 class="h3">{t4}</h3><p>{p4}</p><div class="wcs">{chips}</div></div></div></div>'''
 
 def places_block(root):
     return '<div class="places">' + ''.join(f'''<div class="lake pl pl-{p[3]} rv" role="button" tabindex="0" {gal(p, root)}><img src="{img(p[0], 'm', root)}" alt="{H(p[1])}" loading="lazy"><div class="in"><span class="tag">{H(p[2])}</span><h3 class="h2">{H(p[1])}</h3></div></div>''' for p in PLACES) + '</div>'
@@ -303,7 +303,7 @@ def kw(): return KW_RU if LANG == 'ru' else KW_EN
 
 def hero_facts():
     if MULTI:
-        cells = [(len(TOURS), 'маршрутов'), (12, 'месяцев в году'), ('4×4', 'внедорожники'), ('6–12', 'человек в группе')]
+        cells = [(len(TOURS), 'маршрутов'), (12, 'месяцев в году'), ('4×4', 'внедорожники'), ('6–8', 'человек в группе')]
     else:  # главная: факты сезона, а не одного тура
         cells = [(len(SEASON['programs']), 'программы сезона'), (sum(x[2] for m in SEASON['months'] for x in m['starts']), 'выездов в 2027'), ('6–8', 'человек в группе'), ('4×4', 'внедорожники')]
     return ''.join(f'<div><div class="num">{H(str(a))}</div><p class="meta">{H(b)}</p></div>' for a, b in cells)
@@ -354,7 +354,7 @@ def schedule_block(R, intro=True):
 
 def page_home():
     R = rootfor(0)
-    why = [('1', 'Маленькая группа', 'От 6 до 12 человек. Вы не потеряетесь в толпе и не зависите от большого автобуса.'),
+    why = [('1', 'Маленькая группа', 'От 6 до 8 человек. Вы не потеряетесь в толпе и не зависите от большого автобуса.'),
            ('2', 'Внедорожники', 'Трассы, горные дороги и бездорожье: туда, куда не доедет экскурсионный транспорт.'),
            ('3', 'Маршруты на весь год' if MULTI else 'Три озера за один маршрут', 'Весенние каньоны, летние озёра, осенний Сон-Куль и зимний Каракол: у каждого сезона своя поездка.' if MULTI else 'Ала-Куль, Кель-Суу и Сон-Куль за восемь дней: каждое озеро совсем не похоже на другое.'),
            ('4', 'Честно о нагрузке', 'Рассказываем заранее: где долгие переезды, где конные и пешие участки, что зависит от погоды.')]
