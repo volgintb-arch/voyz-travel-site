@@ -102,6 +102,7 @@ button.pol:after{content:"";position:absolute;left:50%;top:calc(50% - 26px);widt
 .reel:after{content:"";position:absolute;left:50%;top:46%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--play)}
 .guide{display:grid;grid-template-columns:minmax(0,400px) minmax(0,460px);gap:60px;justify-content:center;align-items:center;margin-top:clamp(80px,9vw,130px)}
 .guide .g{aspect-ratio:.92;border-radius:var(--r);overflow:hidden}.guide h2{font-size:clamp(38px,4.6vw,64px)}.guide p{margin:20px 0;color:#ffffffd0}.guide a{color:var(--lime);font-weight:800}
+.guide.two{margin-top:clamp(48px,5vw,72px)}@media(min-width:801px){.guide.two{grid-template-columns:minmax(0,460px) minmax(0,400px)}.guide.two .g{order:2}}
 /* цена */
 .price{background:var(--ink);color:#fff;padding:20px 0 clamp(80px,9vw,130px)}
 .sw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:30px 0 26px}

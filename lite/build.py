@@ -23,7 +23,8 @@ for f in ('home-kelsuu-1920', 'home-kelsuu-mobile'): shutil.copy('%s/assets/img/
 for f in os.listdir(HERE + '/fonts'): shutil.copy('%s/fonts/%s' % (HERE, f), OUT + '/f/')
 for f in ('style.css', 'app.js'): shutil.copy('%s/%s' % (HERE, f), OUT)
 for f in os.listdir(HERE + '/reels'): shutil.copy('%s/reels/%s' % (HERE, f), OUT + '/i/reel-' + f)
-shutil.copy(HERE + '/pavel.webp', OUT + '/i/'); shutil.copy(ROOT + '/assets/logo.svg', OUT)
+for f in ('pavel', 'alexandr'): shutil.copy(f'{HERE}/{f}.webp', OUT + '/i/')
+shutil.copy(ROOT + '/assets/logo.svg', OUT)
 PRIVACY, EN = load('data/privacy.json'), {**load('data/en.json'), **UI}
 VER = hashlib.sha1(b''.join(open(f'{HERE}/{f}', 'rb').read() for f in ('style.css', 'app.js'))).hexdigest()[:8]
 # природа и люди идут через один; обложки без надписей лежат в lite/reels
@@ -97,7 +98,8 @@ def home(TOURS, lang):
 <section class="prog" id="program">{bars}</section>
 <section class="autos"><div><p class="k">Два внедорожника на всю компанию</p><h2>Кто сегодня штурман?</h2><p>Рюкзаки в багажник, воду под руку, музыку погромче. Едем на двух внедорожниках: они заберутся туда, куда большой автобус не пустят.</p><p>За окном то красные каньоны, то снежные вершины, то табун прямо на дороге. Увидели красивое место и остановились. А на привалах меняемся местами, чтобы успеть поболтать со всеми.</p><span class="s">Чур, я у окна!</span></div>{ART}</section>
 <section class="dark" id="video"><h2 class="c">Как это было</h2><div class="ars"><button class="ar" type="button" data-go="-1" aria-label="Предыдущие видео" disabled></button><button class="ar" type="button" data-go="1" aria-label="Следующие видео"></button></div><div class="reels">{reels}</div>
-<div class="w guide"><div class="g"><img src="i/pavel.webp" alt="Павел Локтионов" loading="lazy"></div><div><p class="k">С вами в дороге</p><h2>Павел Локтионов</h2><p>Основатель VOYZ Travel. Сам водит джип-туры по Кыргызстану и любит, когда за поворотом открывается такой вид, что вся машина хором просит остановиться.</p><a href="https://www.instagram.com/voyz_travel/" target="_blank" rel="noopener">@voyz_travel</a></div></div></section>
+<div class="w guide"><div class="g"><img src="i/pavel.webp" alt="Павел Локтионов" loading="lazy"></div><div><p class="k">С вами в дороге</p><h2>Павел Локтионов</h2><p>Основатель VOYZ Travel. Сам водит джип-туры по Кыргызстану и любит, когда за поворотом открывается такой вид, что вся машина хором просит остановиться.</p><a href="https://www.instagram.com/voyz_travel/" target="_blank" rel="noopener">@voyz_travel</a></div></div>
+<div class="w guide two"><div class="g"><img src="i/alexandr.webp" alt="Александр Волгин" loading="lazy"></div><div><p class="k">Команда VOYZ</p><h2>Александр Волгин</h2><p>Пока Павел за рулём, Александр собирает VOYZ в интернете: сайт, приложение и всё, что помогает вам найти свою поездку.</p></div></div></section>
 <section class="price" id="price"><div class="w"><h2 class="c">Сколько стоит</h2>{sw}{tick}<div class="go c"><h2>Поедете с нами?</h2><button class="btn" type="button" data-form>Хочу в тур</button><p>Оставьте контакт, и мы свяжемся с вами.</p></div></div></section></main>
 <footer><div class="w"><img src="logo.svg" alt="VOYZ" width="110" height="15"><span>{' · '.join(H(x) for x in COMPANY[lang][:2])}</span><a href="{'' if lang == 'ru' else 'en/'}privacy/">Политика конфиденциальности</a></div></footer>
 <dialog id="form" aria-label="Заявка"><form><button class="x" type="button" aria-label="Закрыть">×</button><h2>Хочу в тур</h2><label>Тур<select name="tour" id="ft">{''.join(f'<option>{H(t["name"])}</option>' for t in TOURS)}</select></label><div class="two"><label>Когда<select name="month" id="fm"></select></label><label>Сколько вас<select name="people" id="fp">{''.join(f'<option>{i}</option>' for i in range(1, 9))}</select></label></div>
