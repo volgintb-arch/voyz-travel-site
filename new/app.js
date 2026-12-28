@@ -75,6 +75,14 @@ function marks() {
 addEventListener('scroll', () => { marks(); if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
 new ResizeObserver(() => { const b = list(); if (b.clientWidth + 'x' + b.clientHeight !== size) draw(); }).observe(document.body);
 
+/* лента видео: стрелки листают почти на всю видимую ширину и прячутся на краях */
+const reels = $('.reels'), arrows = $$('.ar');
+function edges() {
+  arrows[0].disabled = reels.scrollLeft < 30;
+  arrows[1].disabled = reels.scrollLeft > reels.scrollWidth - reels.clientWidth - 30;
+}
+reels.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+
 const f = $('#form'), v = $('#vid');
 function dates() {
   const t = T.find(t => t.name === f.querySelector('[name=tour]').value);
@@ -90,10 +98,14 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) { if (e.target.tagName === 'DIALOG') e.target.close(); return; }
   if (b.dataset.pick) pick(b.dataset.pick, b.classList.contains('pc'));
   else if ('form' in b.dataset) { e.preventDefault(); openForm(b.dataset.date); }
+  else if (b.dataset.go) {
+    const w = $('.reel').offsetWidth + 16, n = Math.max(1, Math.floor(reels.clientWidth / w) - 1);
+    reels.scrollBy({ left: b.dataset.go * w * n, behavior: still.matches ? 'auto' : 'smooth' });
+  }
   else if (b.dataset.video) { const m = $('video', v); m.src = b.dataset.video; v.classList.toggle('wide', 'wide' in b.dataset); v.showModal(); m.play().catch(() => {}); }
   else if (b.classList.contains('x')) b.closest('dialog').close();
 });
-v.addEventListener('close', () => { const m = $('video', v); m.pause(); m.removeAttribute('src'); });
+v.addEventListener('close', () => { if (v.open) return; const m = $('video', v); m.pause(); m.removeAttribute('src'); m.load(); });
 $('[name=tour]', f).addEventListener('change', dates);
 $('form', f).addEventListener('submit', async e => {
   e.preventDefault();
