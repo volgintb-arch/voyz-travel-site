@@ -75,7 +75,7 @@ function marks() {
 addEventListener('scroll', () => { marks(); if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
 new ResizeObserver(() => { const b = list(); if (b.clientWidth + 'x' + b.clientHeight !== size) draw(); }).observe(document.body);
 
-/* лента видео: стрелки листают почти на всю видимую ширину и прячутся на краях */
+/* лента видео: стрелки листают почти на всю видимую ширину и гаснут на краях */
 const reels = $('.reels'), arrows = $$('.ar');
 function edges() {
   arrows[0].disabled = reels.scrollLeft < 30;
