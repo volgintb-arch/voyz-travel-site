@@ -198,5 +198,23 @@
   {
     "key": "cta-sunset",
     "source": "Яндекс Диск VOYZ_3_photo_folders/Дорога к кочевникам/006_slide_04.jpeg"
+  },
+  {
+    "key": "cover_own",
+    "source": "Google Drive, правки vol1 28.12.2026, Своим путем: 1CS1g0F7f5jj-512neSAgKjh__bei5syO",
+    "width": 1200,
+    "height": 2133
+  },
+  {
+    "key": "cover_nomad",
+    "source": "Google Drive, правки vol1 28.12.2026, Дорога к кочевникам: 17_nw0xpWNIKA5XzzRpoYQS3dyEcw4nfn",
+    "width": 1200,
+    "height": 2133
+  },
+  {
+    "key": "cover_grand",
+    "source": "Google Drive, правки vol1 28.12.2026, Grand Expedition: 1JJG2ALgw1sNBTg6ISNBQDBMhH9sgbacy",
+    "width": 1200,
+    "height": 2133
   }
 ]

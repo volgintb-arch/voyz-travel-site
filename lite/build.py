@@ -75,7 +75,7 @@ def save(path, doc, lang):
     open(os.path.join(OUT, path, 'index.html'), 'w', encoding='utf-8').write(doc); print('готово', '/' + path, len(doc))
 
 def home(TOURS, lang):
-    cards = ''.join(f'''<button class="pc" type="button" data-pick="{t['slug']}" aria-pressed="false"><img src="{img(t['img'])}" alt=""><i>{t['p']['days']}</i><b>{H(t['name'])}</b><span>{H(t['card'])}</span><em>{H(t['p']['price'])} за человека</em></button>''' for t in TOURS)
+    cards = ''.join(f'''<button class="pc" type="button" data-pick="{t['slug']}" aria-pressed="false"><img src="{img(t['img'], 780)}" alt=""><i>{t['p']['days']}</i><b>{H(t['name'])}</b><span>{H(t['card'])}</span><em>{H(t['p']['price'])} за человека</em></button>''' for t in TOURS)
     bars = ''.join(f'''<div class="bar" data-t="{t['slug']}"><h2>{H(t['name'])}</h2><p class="k">{t['p']['days']} из Бишкека</p></div><nav class="tabs" data-t="{t['slug']}" aria-label="Дни тура">{''.join(tab(t, i) for i in range(1, len(t['days']) + 1))}</nav>
 <div class="days" data-t="{t['slug']}"><svg aria-hidden="true"><path class="r"/></svg>{car("#d4ff00")}{car("#fff")}{''.join(day(t, i + 1, d) for i, d in enumerate(t['days']))}</div>''' for t in TOURS)
     reels = ''.join(f'<button class="reel" type="button" data-video="../assets/social/{r}.mp4" aria-label="Смотреть видео: {H(n)}"><img src="../assets/social/{r}.jpg" alt="" loading="lazy"><span class="s">{H(n)}</span></button>' for r, n in REELS)
@@ -87,11 +87,11 @@ def home(TOURS, lang):
     doc = head('Туры на внедорожниках по Кыргызстану — VOYZ Travel', 'Три тура по Кыргызстану на внедорожниках: каньоны, Иссык-Куль, высокогорные озёра и юрты. 7 или 8 дней, группа 6–8 человек, даты и цены на 2027 год.', '', lang) + f'''<body>
 <header class="hero"><picture><source media="(max-width:700px)" srcset="i/home-kelsuu-mobile.webp"><img src="i/home-kelsuu-1920.webp" alt="Озеро Кель-Суу между скалами" fetchpriority="high"></picture>
 <div class="w top"><img src="logo.svg" alt="VOYZ" width="130" height="17"><nav aria-label="Меню"><a href="#tours">Туры</a><a href="#program">Программа</a><a href="#video">Видео</a><a href="#price">Стоимость</a></nav>{switch(lang)}</div>
-<div class="w mid"><p class="k">Май — октябрь 2027<span class="dot"></span>7 или 8 дней</p><h1>Кыргызстан</h1><span class="s">Едем в горы!</span>{SUN}</div>
+<div class="w mid"><p class="k">Туры май–октябрь 2027</p><h1>Кыргызстан</h1><span class="s">Едем в горы!</span>{SUN}</div>
 <div class="w bot"><span>Старт и финиш: Бишкек</span><a href="#tours">Листай вниз ↓</a><span>На внедорожниках, 6–8 человек</span></div></header>
 <main><section class="w intro"><div><h2>Туда, куда не&nbsp;доезжает автобус</h2><p>Мы сами любим Кыргызстан за то, что он всё время меняется. Утром ты стоишь среди красных скал, днём едешь верхом к водопаду, а вечером сидишь у озера, и над головой столько звёзд, что все замолкают.</p><p>Поэтому собираем небольшую компанию, 6–8 человек, садимся в два внедорожника и едем туда, где красиво. Без гида с флажком и остановок по секундомеру.</p></div>
-<div class="pols"><div class="pol"><img src="{img('road', 800)}" alt="Дорога в горах"></div><div class="pol"><img src="{img('group', 800)}" alt="Наша группа в горах" style="object-position:50% 0"><span class="s">А давайте вместе?</span></div></div></section>
-<section class="w" id="tours"><h2>Выбирайте тур</h2><div class="pick">{cards}</div></section>
+<div class="pols"><div class="pol"><img src="{img('road', 800)}" alt="Дорога в горах"></div><div class="pol"><img src="{img('group', 800)}" alt="Наша группа в горах" style="object-position:50% 0"></div><button class="pol" type="button" data-video="../assets/social/together.mp4" data-wide aria-label="Смотреть видео: А давайте вместе?"><img src="../assets/social/together.jpg" alt=""><span class="s">А давайте вместе?</span></button></div></section>
+<section class="w" id="tours"><h2>Выбирайте тур</h2><div class="pick">{cards}</div><p class="tip">Нажмите на интересующий вас тур — его программа откроется ниже.</p></section>
 <section class="prog" id="program">{bars}</section>
 <section class="autos"><div><p class="k">Два внедорожника на всю компанию</p><h2>Кто сегодня штурман?</h2><p>Рюкзаки в багажник, воду под руку, музыку погромче. Едем на двух внедорожниках: они заберутся туда, куда большой автобус не пустят.</p><p>За окном то красные каньоны, то снежные вершины, то табун прямо на дороге. Увидели красивое место и остановились. А на привалах меняемся местами, чтобы успеть поболтать со всеми.</p><span class="s">Чур, я у окна!</span></div>{ART}</section>
 <section class="dark" id="video"><h2 class="c">Как это было</h2><div class="reels">{reels}</div>

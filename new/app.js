@@ -90,7 +90,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) { if (e.target.tagName === 'DIALOG') e.target.close(); return; }
   if (b.dataset.pick) pick(b.dataset.pick, b.classList.contains('pc'));
   else if ('form' in b.dataset) { e.preventDefault(); openForm(b.dataset.date); }
-  else if (b.dataset.video) { const m = $('video', v); m.src = b.dataset.video; v.showModal(); m.play().catch(() => {}); }
+  else if (b.dataset.video) { const m = $('video', v); m.src = b.dataset.video; v.classList.toggle('wide', 'wide' in b.dataset); v.showModal(); m.play().catch(() => {}); }
   else if (b.classList.contains('x')) b.closest('dialog').close();
 });
 v.addEventListener('close', () => { const m = $('video', v); m.pause(); m.removeAttribute('src'); });
