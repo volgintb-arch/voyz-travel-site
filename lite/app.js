@@ -4,12 +4,18 @@ const D = JSON.parse($('#data').textContent), T = D.tours;
 let cur = (T.find(t => t.slug === new URLSearchParams(location.search).get('tour')) || T[0]).slug;
 const list = () => $(`.days[data-t="${cur}"]`);
 
-function pick(slug, scroll) {
+/* Программы туров разной высоты и стоят выше переключателя цены: возвращаем нажатую кнопку на то же место экрана.
+   Встроенное удержание прокрутки на это время выключаем: в Safari его нет, а в остальных браузерах сдвиг сложился бы дважды. */
+function pick(slug, btn) {
+  const root = document.documentElement, toProgram = btn?.classList.contains('pc'), y = btn?.getBoundingClientRect().top;
+  root.style.overflowAnchor = 'none';
   cur = slug;
   $$('[data-t]').forEach(e => { e.hidden = e.dataset.t !== slug; });
   $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === slug));
   draw();
-  if (scroll) $('#program').scrollIntoView();
+  if (toProgram) $('#program').scrollIntoView();
+  else if (btn) scrollBy({ top: btn.getBoundingClientRect().top - y, behavior: 'instant' });
+  requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
 }
 /* Пунктир дороги змейкой между днями и две машинки, которые едут по нему вслед за прокруткой. */
 const STEP = 8, GAP = 62, still = matchMedia('(prefers-reduced-motion:reduce)');
@@ -104,7 +110,7 @@ function openForm(date) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,a'); if (!b) { if (e.target.tagName === 'DIALOG') e.target.close(); return; }
-  if (b.dataset.pick) pick(b.dataset.pick, b.classList.contains('pc'));
+  if (b.dataset.pick) pick(b.dataset.pick, b);
   else if ('form' in b.dataset) { e.preventDefault(); openForm(b.dataset.date); }
   else if (b.dataset.go) {
     const reels = b.parentElement.nextElementSibling, w = reels.children[0].offsetWidth + 16, n = Math.max(1, Math.floor(reels.clientWidth / w) - 1);
