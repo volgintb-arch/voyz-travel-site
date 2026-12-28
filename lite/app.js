@@ -75,6 +75,12 @@ function marks() {
 addEventListener('scroll', () => { marks(); if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
 new ResizeObserver(() => { const b = list(); if (b.clientWidth + 'x' + b.clientHeight !== size) draw(); }).observe(document.body);
 
+/* маленькие фото дня выезжают, когда до них долистали */
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.remove('wait'); seen.unobserve(e.target); }
+}), { threshold: .55 });
+$$('.ph').forEach(x => { x.classList.add('wait'); seen.observe(x); });
+
 /* лента видео: стрелки листают почти на всю видимую ширину и гаснут на краях */
 const reels = $('.reels'), arrows = $$('.ar');
 function edges() {
