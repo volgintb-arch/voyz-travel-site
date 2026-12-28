@@ -21,7 +21,7 @@ UI = {
  "Сколько стоит": "How much is it", "Тур": "Tour", "за человека · 7 дней · группа 6–8 человек": "per person · 7 days · group of 6–8", "за человека · 8 дней · группа 6–8 человек": "per person · 8 days · group of 6–8",
  "100,000 KGS за человека": "100,000 KGS per person", "110,000 KGS за человека": "110,000 KGS per person", "120,000 KGS за человека": "120,000 KGS per person",
  "Что входит": "What’s included", "Два внедорожника на группу": "Two 4x4s for the group", "Все ночёвки на маршруте": "All nights on the route", "Ночь в Бишкеке перед стартом": "A night in Bishkek before the start", "Завтраки": "Breakfasts",
- "Обеды и ужины оплачиваются на месте.": "Lunches and dinners are paid on the spot.", "Когда едем в 2027": "Dates in 2027",
+ "Не входит": "Not included", "Обеды и ужины, их оплачиваем на месте": "Lunches and dinners, paid on the spot", "Когда едем в 2027": "Dates in 2027",
  "Поедете с нами?": "Coming with us?", "Хочу в тур": "I want to go", "Оставьте контакт, и мы свяжемся с вами.": "Leave your contact and we will get back to you.",
  "Политика конфиденциальности": "Privacy policy", "Заявка": "Request", "Закрыть": "Close", "Когда": "When", "Сколько вас": "How many", "Имя": "Name", "Telegram или телефон": "Telegram, WhatsApp or phone",
  "Согласен на обработку персональных данных и с": "I agree to the processing of personal data and to the", "политикой конфиденциальности": "privacy policy", "Отправить заявку": "Send request",

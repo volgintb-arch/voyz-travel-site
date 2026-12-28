@@ -115,6 +115,7 @@ button.pol:after{content:"";position:absolute;left:50%;top:calc(50% - 26px);widt
 .tk .i{background:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:40px}.tk h4{font:700 27px/1.1 Oswald,sans-serif;text-transform:uppercase;margin:0 0 16px}
 .tk ul{list-style:none;margin:0;padding:0}.tk .i li{padding:11px 0 11px 30px;border-bottom:1px solid #0001;position:relative;line-height:1.45}
 .tk .i li:before{content:"";position:absolute;left:0;top:17px;width:14px;height:8px;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.tk h4.no{margin-top:28px}.tk .no li:before{top:11px;width:16px;height:16px;border:0;transform:none;margin-top:3px;background:linear-gradient(45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%)}
 .dt{display:flex;flex-wrap:wrap;gap:8px}.dt button{border:1.5px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px}.dt button:hover{background:var(--lime)}
 .go{margin-top:clamp(70px,8vw,110px)}.go .btn{margin:28px 0 16px}.go p{color:#ffffffb8}
 footer{background:var(--ink);color:#ffffffa8;border-top:1px solid #ffffff1f;font-size:14px;padding:28px 0 40px}footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}footer img{width:110px;height:auto}
@@ -149,3 +150,4 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 /* маленькие фото двигаются и при «Уменьшить движение»: так просил владелец */
 @media(prefers-reduced-motion:reduce){:not(.b){transition:none!important}html{scroll-behavior:auto}}
 @media(max-height:660px){#form form{padding:16px 18px;gap:7px}#form h2{font-size:27px}#form input:not([type=checkbox]),#form select{min-height:44px}#form .btn{min-height:48px}#form label{gap:2px}}
+@media(max-width:360px){.tk .n strong{font-size:33px}}
