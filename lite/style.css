@@ -79,6 +79,10 @@ button.pol:after{content:"";position:absolute;left:50%;top:calc(50% - 26px);widt
 .ph.n2 .b{width:43%}.day .ph.n2 .b:nth-child(2){right:auto;left:-12px;transform:rotate(-5deg)}.day .ph.n2 .b:nth-child(3){left:auto;right:-12px;transform:rotate(5deg)}
 .ph.n2{padding-bottom:104px}.ph.n2 .b{bottom:58px}.ph.n2 .s,.day:nth-of-type(even) .ph.n2 .s{left:0;right:0;top:auto;bottom:0;margin:auto;width:max-content;max-width:100%}
 .day.dark .b{background:var(--lime)}
+/* маленькие фото: выезжают снизу, под курсором плавно выпрямляются и подрастают */
+.ph .b{transition:translate 1s cubic-bezier(.22,1,.36,1) .14s,opacity .8s .14s,transform .45s}.ph .b+.b{transition-delay:.26s,.26s,0s}
+.ph.wait .b{translate:0 60px;opacity:0}
+.day .ph .b.b.b:hover{transform:rotate(0) scale(1.035);z-index:1}
 .sun{position:absolute;width:clamp(54px,8vw,120px);right:1%;top:-9%}.mid{position:relative}
 .bot a{text-decoration:none;border-radius:99px;background:#0b1619b0;padding:10px 20px}
 .autos{margin:clamp(60px,8vw,110px) 16px 0;background:#d9eef3;border-radius:var(--r);padding:clamp(50px,6vw,84px) clamp(22px,5vw,80px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center}
@@ -141,5 +145,6 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
  .reel{flex-basis:62vw}.guide{grid-template-columns:1fr;gap:28px}.tk .i{grid-template-columns:1fr}.tk .n .s{position:relative}
 }
 @media(max-width:480px){.tk .n{flex-wrap:wrap}.tk .n .s{margin-left:auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* маленькие фото двигаются и при «Уменьшить движение»: так просил владелец */
+@media(prefers-reduced-motion:reduce){:not(.b){transition:none!important}html{scroll-behavior:auto}}
 @media(max-height:660px){#form form{padding:16px 18px;gap:7px}#form h2{font-size:27px}#form input:not([type=checkbox]),#form select{min-height:44px}#form .btn{min-height:48px}#form label{gap:2px}}
