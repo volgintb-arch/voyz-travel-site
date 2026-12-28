@@ -82,12 +82,14 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
 $$('.ph').forEach(x => { x.classList.add('wait'); seen.observe(x); });
 
 /* лента видео: стрелки листают почти на всю видимую ширину и гаснут на краях */
-const reels = $('.reels'), arrows = $$('.ar');
-function edges() {
-  arrows[0].disabled = reels.scrollLeft < 30;
-  arrows[1].disabled = reels.scrollLeft > reels.scrollWidth - reels.clientWidth - 30;
-}
-reels.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+$$('.ars').forEach(a => {
+  const r = a.nextElementSibling, [back, next] = a.children;
+  const edges = () => { back.disabled = r.scrollLeft < 30; next.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 30; };
+  r.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+});
+/* отзывы: кнопка «Читать полностью» есть только там, где текст не поместился */
+const cut = () => $$('.rev:not(.open)').forEach(r => { const t = $('.tx', r); $('.more', r).hidden = t.scrollHeight <= t.clientHeight + 4; });
+addEventListener('resize', cut); document.fonts.ready.then(cut); cut();
 
 const f = $('#form'), v = $('#vid');
 function dates() {
@@ -105,9 +107,10 @@ document.addEventListener('click', e => {
   if (b.dataset.pick) pick(b.dataset.pick, b.classList.contains('pc'));
   else if ('form' in b.dataset) { e.preventDefault(); openForm(b.dataset.date); }
   else if (b.dataset.go) {
-    const w = $('.reel').offsetWidth + 16, n = Math.max(1, Math.floor(reels.clientWidth / w) - 1);
+    const reels = b.parentElement.nextElementSibling, w = reels.children[0].offsetWidth + 16, n = Math.max(1, Math.floor(reels.clientWidth / w) - 1);
     reels.scrollBy({ left: b.dataset.go * w * n, behavior: still.matches ? 'auto' : 'smooth' });
   }
+  else if ('more' in b.dataset) { const r = b.closest('.rev'), on = r.classList.toggle('open'); b.textContent = on ? D.less : D.more; if (!on) r.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); }
   else if (b.dataset.video) { const m = $('video', v); m.src = b.dataset.video; v.classList.toggle('wide', 'wide' in b.dataset); v.showModal(); m.play().catch(() => {}); }
   else if (b.classList.contains('x')) b.closest('dialog').close();
 });
