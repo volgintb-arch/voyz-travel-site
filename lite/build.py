@@ -22,10 +22,12 @@ def img(k, w=1100):
 for f in ('home-kelsuu-1920', 'home-kelsuu-mobile'): shutil.copy('%s/assets/img/%s.webp' % (ROOT, f), OUT + '/i/')
 for f in os.listdir(HERE + '/fonts'): shutil.copy('%s/fonts/%s' % (HERE, f), OUT + '/f/')
 for f in ('style.css', 'app.js'): shutil.copy('%s/%s' % (HERE, f), OUT)
+for f in os.listdir(HERE + '/reels'): shutil.copy('%s/reels/%s' % (HERE, f), OUT + '/i/reel-' + f)
 shutil.copy(HERE + '/pavel.webp', OUT + '/i/'); shutil.copy(ROOT + '/assets/logo.svg', OUT)
 PRIVACY, EN = load('data/privacy.json'), {**load('data/en.json'), **UI}
 VER = hashlib.sha1(b''.join(open(f'{HERE}/{f}', 'rb').read() for f in ('style.css', 'app.js'))).hexdigest()[:8]
-REELS = [('aerial-canyons', 'С высоты!'), ('mountain-gorge', 'К водопадам'), ('issyk-kul', 'Прыгаем?'), ('horse-river', 'Верхом через реку'), ('mountain-panorama', 'Вот это вид!')]
+# природа и люди идут через один; обложки без надписей лежат в lite/reels
+REELS = [('ala-kul', 'С высоты!'), ('song-kul', 'До слёз красиво'), ('mountain-gorge', 'К водопадам'), ('horse-river', 'Верхом через реку'), ('this-land', 'Вот такая земля'), ('you-and-me', 'Ты, я, Кыргызстан?'), ('mountain-panorama', 'Вот это вид!'), ('everywhere', 'И так везде!'), ('issyk-kul', 'Прыгаем?')]
 
 TOP = ' style="object-position:50% 0"'
 def day(t, i, d):
@@ -78,7 +80,7 @@ def home(TOURS, lang):
     cards = ''.join(f'''<button class="pc" type="button" data-pick="{t['slug']}" aria-pressed="false"><img src="{img(t['img'], 780)}" alt=""><i>{t['p']['days']}</i><b>{H(t['name'])}</b><span>{H(t['card'])}</span><em>{H(t['p']['price'])} за человека</em></button>''' for t in TOURS)
     bars = ''.join(f'''<div class="bar" data-t="{t['slug']}"><h2>{H(t['name'])}</h2><p class="k">{t['p']['days']} из Бишкека</p></div><nav class="tabs" data-t="{t['slug']}" aria-label="Дни тура">{''.join(tab(t, i) for i in range(1, len(t['days']) + 1))}</nav>
 <div class="days" data-t="{t['slug']}"><svg aria-hidden="true"><path class="r"/></svg>{car("#d4ff00")}{car("#fff")}{''.join(day(t, i + 1, d) for i, d in enumerate(t['days']))}</div>''' for t in TOURS)
-    reels = ''.join(f'<button class="reel" type="button" data-video="../assets/social/{r}.mp4" aria-label="Смотреть видео: {H(n)}"><img src="../assets/social/{r}.jpg" alt="" loading="lazy"><span class="s">{H(n)}</span></button>' for r, n in REELS)
+    reels = ''.join(f'<button class="reel" type="button" data-video="../assets/social/{r}.mp4" aria-label="Смотреть видео: {H(n)}"><img src="i/reel-{r}.webp" alt="" loading="lazy"><span class="s">{H(n)}</span></button>' for r, n in REELS)
     sw = '<div class="sw" role="group" aria-label="Тур">' + ''.join(f'<button type="button" data-pick="{t["slug"]}" aria-pressed="false">{H(t["name"])}</button>' for t in TOURS) + '</div>'
     tick = ''.join(f'''<div class="tk" data-t="{t['slug']}"><div class="n"><div><p class="k">{H(t['name'])}</p><strong>{H(t['p']['price'])}</strong><p>за человека · {t['p']['days']} · группа 6–8 человек</p></div><span class="s">{H(t['script'])}</span></div>
 <div class="i"><div><h4>Что входит</h4><ul><li>Два внедорожника на группу</li><li>Все ночёвки на маршруте</li><li>Ночь в Бишкеке перед стартом</li><li>Завтраки</li></ul><p style="margin-top:16px;font-size:15px">Обеды и ужины оплачиваются на месте.</p></div>
@@ -94,7 +96,7 @@ def home(TOURS, lang):
 <section class="w" id="tours"><h2>Выбирайте тур</h2><div class="pick">{cards}</div><p class="tip">Нажмите на интересующий вас тур — его программа откроется ниже.</p></section>
 <section class="prog" id="program">{bars}</section>
 <section class="autos"><div><p class="k">Два внедорожника на всю компанию</p><h2>Кто сегодня штурман?</h2><p>Рюкзаки в багажник, воду под руку, музыку погромче. Едем на двух внедорожниках: они заберутся туда, куда большой автобус не пустят.</p><p>За окном то красные каньоны, то снежные вершины, то табун прямо на дороге. Увидели красивое место и остановились. А на привалах меняемся местами, чтобы успеть поболтать со всеми.</p><span class="s">Чур, я у окна!</span></div>{ART}</section>
-<section class="dark" id="video"><h2 class="c">Как это было</h2><div class="reels">{reels}</div>
+<section class="dark" id="video"><h2 class="c">Как это было</h2><div class="line"><div class="reels">{reels}</div><button class="ar" type="button" data-go="-1" aria-label="Предыдущие видео" disabled></button><button class="ar" type="button" data-go="1" aria-label="Следующие видео"></button></div>
 <div class="w guide"><div class="g"><img src="i/pavel.webp" alt="Павел Локтионов" loading="lazy"></div><div><p class="k">С вами в дороге</p><h2>Павел Локтионов</h2><p>Основатель VOYZ Travel. Сам водит джип-туры по Кыргызстану и любит, когда за поворотом открывается такой вид, что вся машина хором просит остановиться.</p><a href="https://www.instagram.com/voyz_travel/" target="_blank" rel="noopener">@voyz_travel</a></div></div></section>
 <section class="price" id="price"><div class="w"><h2 class="c">Сколько стоит</h2>{sw}{tick}<div class="go c"><h2>Поедете с нами?</h2><button class="btn" type="button" data-form>Хочу в тур</button><p>Оставьте контакт, и мы свяжемся с вами.</p></div></div></section></main>
 <footer><div class="w"><img src="logo.svg" alt="VOYZ" width="110" height="15"><span>{' · '.join(H(x) for x in COMPANY[lang][:2])}</span><a href="{'' if lang == 'ru' else 'en/'}privacy/">Политика конфиденциальности</a></div></footer>
