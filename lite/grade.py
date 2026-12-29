@@ -1,4 +1,5 @@
-"""Единый вид фотографий сайта по образцу Александра (29.12.2026): глубокие тени, проработанное небо, холодные приглушённые цвета.
+"""Единый вид фотографий сайта по образцу Александра (29.12.2026): чистый контраст, настоящий чёрный, яркие облака и снег, насыщенная бирюзовая вода.
+Средняя яркость кадра остаётся как в исходнике: первый вариант был темнее и бледнее, Александр его отклонил («дымка, слишком затемнённые»).
 Меняются только свет, контраст и цвет. Исходники не трогаем: обработка идёт при сборке, снять её с кадра можно силой 0 в POWER.
 Нужны numpy и opencv-python-headless."""
 import cv2
@@ -7,10 +8,10 @@ from PIL import Image
 
 # Сила обработки. 0: кадр не меняется. Сам образец и снимки из той же съёмки уже такие, портретам хватает меньшей силы.
 DEFAULT = 1.0
-POWER = {'alakul': 0, 'cover_grand': 0, 'pavel': .25, 'alexandr': .8, 'eagle': .85, 'song_sunset': .8}
-# Поправка яркости в единицах L (0-100) там, где общего правила мало.
-LIGHT = {'jeti': -5, 'kok': -4, 'cover_own': -4, 'song_sunset': -5, 'reel-everywhere': -2, 'home-kelsuu': -7, 'aksai_b': -4}
-MEDIAN = 43        # к этой средней яркости подтягиваются снимки
+POWER = {'alakul': 0, 'cover_grand': 0, 'pavel': .3, 'alexandr': .8, 'eagle': .85, 'song_sunset': .7}
+
+# Контраст руками там, где светлая дымка есть в самом снимке. Остальным он считается по разбросу яркости.
+CONTRAST = {'home-kelsuu': 1.6, 'kalmak': 1.3, 'altyn': 1, 'altyn_horse': 1, 'song_yurts': 1, 'insta-1': 1, 'kelsuu': .8, 'yurt_build': 1}
 
 def smooth(x, a, b):
     t = np.clip((x - a) / (b - a), 0, 1)
@@ -36,30 +37,33 @@ def grade(im, key):
     L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
     C, h = np.hypot(a, b), np.degrees(np.arctan2(b, a)) % 360
 
-    # свет: общая яркость, плотные тени, приглушённые света, чёткая фактура
-    base = base_layer(L, max(4, round(max(L.shape) * .02))); detail = L - base
-    med = float(np.median(L)); shift = np.clip((MEDIAN - med) * .6, -11, 3) + LIGHT.get(key, 0)
-    x = np.clip(base / 100, 0, 1)
-    x = np.clip(x + shift / 100 * 4 * x * (1 - x), 0, 1)
-    x = x - .055 * np.sin(2 * np.pi * x) * (x < .5) - .03 * np.sin(2 * np.pi * x) * (x >= .5)
-    x = x - .06 * smooth(x, .6, .85) * (1 - smooth(x, .88, 1))
-    blue, green = around(h, 262, 62) * smooth(C, 6, 18), around(h, 126, 38) * smooth(C, 8, 25)
-    water = around(h, 184, 44) * smooth(C, 14, 26)       # бирюзовая вода: темнее и синее, как на образце
-    skin = around(h, 52, 34) * smooth(C, 8, 16) * (1 - smooth(C, 32, 48))
-    nl = x * 100 + detail * (1.45 - .45 * skin) - 7 * blue * smooth(L, 40, 75) - 10 * green * smooth(L, 45, 75) - 11 * water
-    lo, hi = np.percentile(nl, .4), np.percentile(nl, 99.7)
-    lo = min(lo, 8)
-    stretch = np.clip(95 / max(hi - lo, 1), .9, 1.04)      # кадры без ярких мест (сумерки, закат) не высветляем
-    nl = np.clip((nl - lo) * stretch + 1, 0, 98)
+    # дымка: растягиваем кадр до настоящего чёрного и чистого белого, но не дальше, чем позволяет сам снимок
+    lo, hi = np.percentile(L, .5), np.percentile(L, 99.5)
+    lo, hi = min(lo, 14) * .8, max(hi, 90)
+    x = np.clip((L - lo) / (hi - lo), 0, 1.02)
 
-    # цвет: спокойнее в целом, трава и жёлтое сильнее, синее уходит в бирюзу, кожа почти не меняется
-    yellow, warm = around(h, 88, 26) * smooth(C, 12, 30), around(h, 58, 46) * smooth(C, 26, 46)
-    gain = .84 - .33 * green - .12 * yellow - .17 * warm - .10 * blue - .12 * water
-    gain = gain * (1 - skin) + .93 * skin
-    turn = -10 * around(h, 268, 50) + 6 * green + 22 * water
+    # контраст вокруг середины кадра и чёткая фактура без ореолов
+    base = base_layer(x * 100, max(4, round(max(L.shape) * .02))) / 100; detail = x - base
+    mid = float(np.clip(np.median(base), .3, .65))
+    c = CONTRAST.get(key) or float(np.clip((31 - L.std()) / 12, .3, 1))          # контрастным кадрам добавляем меньше, чтобы не терять тени и света
+    curve = lambda v: np.where(v < mid, mid * (np.clip(v, 0, 1) / mid) ** (1 + .24 * c), 1 - (1 - mid) * (np.clip(1 - v, 0, 1) / (1 - mid)) ** (1 + .20 * c))
+    water = around(h, 190, 50) * smooth(C, 12, 24)
+    skin = around(h, 52, 34) * smooth(C, 8, 16) * (1 - smooth(C, 32, 48))
+    y = curve(base) + detail * (1 + (.12 + .2 * c) * (1 - skin))
+    for _ in range(4):                                       # средняя яркость как в исходнике
+        gap = float(L.mean() / 100 - np.clip(y, 0, 1).mean())
+        y = y + gap * 4 * np.clip(y, 0, 1) * (1 - np.clip(y, 0, 1))
+    nl = np.clip(y * 98 - 5 * water, 0, 98)
+
+    # цвет: сочный, но без кислотной зелени и рыжины; синее чуть уходит в бирюзу, кожа не меняется
+    blue, green = around(h, 262, 62) * smooth(C, 6, 18), around(h, 122, 40) * smooth(C, 25, 55)
+    warm = around(h, 62, 46) * smooth(C, 34, 58)
+    gain = 1.04 - .26 * green - .14 * warm + .04 * water
+    gain = gain * (1 - skin) + skin
+    turn = -8 * blue + 8 * green + 10 * water
     na, nb = C * gain * np.cos(np.radians(h + turn)), C * gain * np.sin(np.radians(h + turn))
-    calm = 1 - smooth(C, 10, 40)          # холодок только в нейтральных местах: камень, облака, тени
-    na -= 1.2 * calm * (1 - skin); nb -= 3.2 * calm * (1 - skin)
+    calm = (1 - smooth(C, 6, 22)) * (1 - skin)               # камень, облака и тени чуть холоднее
+    nb -= 1.5 * calm
 
     out = np.stack([L + (nl - L) * k, a + (na - a) * k, b + (nb - b) * k], -1).astype(np.float32)
     out = np.clip(cv2.cvtColor(out, cv2.COLOR_LAB2RGB), 0, 1)
