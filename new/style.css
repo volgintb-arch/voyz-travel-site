@@ -84,6 +84,7 @@ button.pol:after{content:"";position:absolute;left:50%;top:calc(50% - 26px);widt
 .ph.wait .b{translate:0 60px;opacity:0}
 .day .ph .b.b.b:hover{transform:rotate(0) scale(1.035);z-index:1}
 .sun{position:absolute;width:clamp(54px,8vw,120px);right:1%;top:-9%}.mid{position:relative}
+.dd{position:absolute;top:50%;width:min(24%,290px);transform:translateY(-50%)}.dd.l{left:0}.dd.r{right:0}
 .bot a{text-decoration:none;border-radius:99px;background:#0b1619b0;padding:10px 20px}
 .autos{margin:clamp(60px,8vw,110px) 16px 0;background:#d9eef3;border-radius:var(--r);padding:clamp(50px,6vw,84px) clamp(22px,5vw,80px);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center}
 .autos h2{margin:14px 0 20px;font-size:clamp(38px,4.8vw,68px)}.autos p+p{margin-top:16px}.autos .s{font-size:36px;margin-top:28px}.autos svg{width:100%;height:auto;border-radius:22px;background:#bfe3ec}
@@ -125,7 +126,7 @@ button.pol:after{content:"";position:absolute;left:50%;top:calc(50% - 26px);widt
 .tk .i li:before{content:"";position:absolute;left:0;top:17px;width:14px;height:8px;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .tk .all{grid-column:1/-1}.tk .no li:before{top:11px;width:16px;height:16px;border:0;transform:none;margin-top:3px;background:linear-gradient(45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--ink) 44% 56%,transparent 56%)}
 .dt{display:flex;flex-wrap:wrap;gap:8px}.dt button{border:1.5px solid var(--ink);background:none;border-radius:99px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px}.dt button:hover{background:var(--lime)}
-.go{margin-top:clamp(70px,8vw,110px)}.go .btn{margin:28px 0 16px}.go p{color:#ffffffb8}
+.go{position:relative;margin-top:clamp(70px,8vw,110px)}.go .btn{margin:28px 0 16px}.go p{color:#ffffffb8}
 footer{background:var(--ink);color:#ffffffa8;border-top:1px solid #ffffff1f;font-size:14px;padding:28px 0 40px}footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}footer img{width:110px;height:auto}
 /* окна */
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}dialog::backdrop{background:#0b1619d9}
@@ -146,7 +147,8 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
  .autos{margin-inline:8px;grid-template-columns:1fr}.sun{top:-34%}.bot a{display:none}
 
  body{font-size:16px}.top nav{display:none}.hero{min-height:min(92svh,760px)}
- .bot span:last-child:not(:first-child){display:none}
+ .bot{flex-wrap:wrap;gap:4px 18px}
+ .go{display:grid;grid-template-columns:1fr 1fr;justify-items:center;column-gap:14px}.go>:not(svg){grid-column:1/-1}.dd{position:static;order:1;width:100%;max-width:230px;margin-top:34px;transform:none}.dd.l{justify-self:end}.dd.r{justify-self:start}
  .intro{grid-template-columns:1fr;gap:44px}.pol{padding:7px;border-radius:16px}.pol img{border-radius:11px}button.pol{width:66%;margin-top:8px}.pol .s{font-size:27px;margin-top:8px}.mid .s{margin-top:-.2em}
  .pick{grid-template-columns:1fr;gap:20px}.pc{aspect-ratio:.78;padding:22px}
  .bar{display:block;margin:0 8px}.bar .k{margin-top:10px}.tabs{margin:0 8px;padding:7px 8px}.tabs a span{display:none}.days{padding:10px 8px 0}
