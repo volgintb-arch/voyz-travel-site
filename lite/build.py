@@ -19,7 +19,7 @@ def photo(src, name, key, box=None):
     """Кадр сайта из исходника: уменьшаем и приводим к общему виду (lite/grade.py)."""
     im = Image.open(src).convert('RGB')
     if box: im.thumbnail(box)
-    grade(im, key).save(f'{OUT}/i/{name}.webp', quality=82, method=5)
+    grade(im, key).save(f'{OUT}/i/{name}.webp', quality=86, method=5)
 DONE = set()
 def img(k, w=1100):
     n = f'{k}-{w}'
