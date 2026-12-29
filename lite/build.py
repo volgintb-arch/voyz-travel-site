@@ -8,26 +8,34 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 sys.path.insert(0, HERE)
 from en_days import TOURS as EN_TOURS
 from en_ui import UI
+from grade import grade
 SITE = 'https://tours.voyz.travel/'
 H = html.escape
 def load(p): return json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 TOURS, SEASON, COMPANY = load('lite/tours.json'), load('data/season2027.json'), load('data/company.json')
 for t in TOURS: t['p'] = next(p for p in SEASON['programs'] if p.get('slug') == t['slug'])
 os.makedirs(OUT + '/i', exist_ok=True); os.makedirs(OUT + '/f', exist_ok=True)
+def photo(src, name, key, box=None):
+    """Кадр сайта из исходника: уменьшаем и приводим к общему виду (lite/grade.py)."""
+    im = Image.open(src).convert('RGB')
+    if box: im.thumbnail(box)
+    grade(im, key).save(f'{OUT}/i/{name}.webp', quality=82, method=5)
+DONE = set()
 def img(k, w=1100):
-    n = 'i/%s-%d.webp' % (k, w)
-    if not os.path.exists(OUT + '/' + n):
-        im = Image.open('%s/assets/img/%s-l.webp' % (ROOT, k)).convert('RGB'); im.thumbnail((w, w * 2)); im.save(OUT + '/' + n, quality=80)
-    return n
-for f in ('home-kelsuu-1920', 'home-kelsuu-mobile'): shutil.copy('%s/assets/img/%s.webp' % (ROOT, f), OUT + '/i/')
+    n = f'{k}-{w}'
+    if n not in DONE: DONE.add(n); photo(f'{ROOT}/assets/img/{k}-l.webp', n, k, (w, w * 2))
+    return f'i/{n}.webp'
+for f in ('home-kelsuu-1920', 'home-kelsuu-mobile'): photo(f'{ROOT}/assets/img/{f}.webp', f, 'home-kelsuu')
 for f in os.listdir(HERE + '/fonts'): shutil.copy('%s/fonts/%s' % (HERE, f), OUT + '/f/')
 for f in ('style.css', 'app.js'): shutil.copy('%s/%s' % (HERE, f), OUT)
-for f in os.listdir(HERE + '/reels'): shutil.copy('%s/reels/%s' % (HERE, f), OUT + '/i/reel-' + f)
-for f in os.listdir(HERE + '/insta'): shutil.copy('%s/insta/%s' % (HERE, f), OUT + '/i/insta-' + f)
-for f in ('pavel', 'alexandr'): shutil.copy(f'{HERE}/{f}.webp', OUT + '/i/')
+for d in ('reel', 'insta'):
+    for f in os.listdir(f'{HERE}/{"reels" if d == "reel" else d}'): photo(f'{HERE}/{"reels" if d == "reel" else d}/{f}', f'{d}-{f[:-5]}', f'{d}-{f[:-5]}')
+for f in ('pavel', 'alexandr'): photo(f'{HERE}/{f}.webp', f, f)
+photo(f'{ROOT}/assets/social/together.jpg', 'together', 'together')
 shutil.copy(ROOT + '/assets/logo.svg', OUT)
 PRIVACY, EN = load('data/privacy.json'), {**load('data/en.json'), **UI}
 VER = hashlib.sha1(b''.join(open(f'{HERE}/{f}', 'rb').read() for f in ('style.css', 'app.js'))).hexdigest()[:8]
+PHOTOS = hashlib.sha1(open(f'{HERE}/grade.py', 'rb').read()).hexdigest()[:8]
 # природа и люди идут через один; обложки без надписей лежат в lite/reels
 REELS = [('ala-kul', 'С высоты!'), ('song-kul', 'До слёз красиво'), ('mountain-gorge', 'К водопадам'), ('horse-river', 'Верхом через реку'), ('this-land', 'Свобода здесь!'), ('you-and-me', 'Ты, я, Кыргызстан?'), ('mountain-panorama', 'Вот это вид!'), ('everywhere', 'И так везде!'), ('issyk-kul', 'Прыгаем?')]
 
@@ -78,6 +86,7 @@ def save(path, doc, lang):
     path = ('en/' if lang == 'en' else '') + path
     up = '../' * path.count('/')
     doc = re.sub(r'((?:src|srcset|href|data-video)=")(?!#|https?:|mailto:)', lambda m: m[1] + up, doc)
+    doc = re.sub(r'(i/[\w-]+\.webp)(?=")', rf'\1?v={PHOTOS}', doc)  # новая обработка: новые адреса, иначе браузер покажет старые кадры
     os.makedirs(os.path.join(OUT, path), exist_ok=True)
     open(os.path.join(OUT, path, 'index.html'), 'w', encoding='utf-8').write(doc); print('готово', '/' + path, len(doc))
 
@@ -99,7 +108,7 @@ def home(TOURS, lang):
 <div class="w mid"><p class="k">Туры май–октябрь 2027</p><h1>Кыргызстан</h1><span class="s">Едем в горы!</span>{SUN}</div>
 <div class="w bot"><span>Старт и финиш: Бишкек</span><a href="#tours">Листай вниз ↓</a><span>На внедорожниках, 6–8 человек</span></div></header>
 <main><section class="w intro"><div><h2>Туда, куда не&nbsp;доезжает автобус</h2><p>Мы сами любим Кыргызстан за то, что он всё время меняется. Утром ты стоишь среди красных скал, днём едешь верхом к водопаду, а вечером сидишь у озера, и над головой столько звёзд, что все замолкают.</p><p>Поэтому собираем небольшую компанию, 6–8 человек, садимся в два внедорожника и едем туда, где красиво. Без гида с флажком и остановок по секундомеру.</p></div>
-<div class="pols"><div class="pol"><img src="{img('road', 800)}" alt="Дорога в горах"></div><div class="pol"><img src="{img('group', 800)}" alt="Наша группа в горах" style="object-position:50% 0"></div><button class="pol" type="button" data-video="../assets/social/together.mp4" data-wide aria-label="Смотреть видео: А давайте вместе?"><img src="../assets/social/together.jpg" alt=""><span class="s">А давайте вместе?</span></button></div></section>
+<div class="pols"><div class="pol"><img src="{img('road', 800)}" alt="Дорога в горах"></div><div class="pol"><img src="{img('group', 800)}" alt="Наша группа в горах" style="object-position:50% 0"></div><button class="pol" type="button" data-video="../assets/social/together.mp4" data-wide aria-label="Смотреть видео: А давайте вместе?"><img src="i/together.webp" alt=""><span class="s">А давайте вместе?</span></button></div></section>
 <section class="w" id="tours"><h2>Выбирайте тур</h2><div class="pick">{cards}</div><p class="tip">Нажмите на интересующий вас тур — его программа откроется ниже.</p></section>
 <section class="prog" id="program">{bars}</section>
 <section class="autos"><div><p class="k">Два внедорожника на всю компанию</p><h2>Кто сегодня штурман?</h2><p>Рюкзаки в багажник, воду под руку, музыку погромче. Едем на двух внедорожниках: они заберутся туда, куда большой автобус не пустят.</p><p>За окном то красные каньоны, то снежные вершины, то табун прямо на дороге. Увидели красивое место и остановились. А на привалах меняемся местами, чтобы успеть поболтать со всеми.</p><span class="s">Чур, я у окна!</span></div>{ART}</section>
@@ -107,7 +116,7 @@ def home(TOURS, lang):
 <div class="w"><a class="ig" href="https://www.instagram.com/voyz_travel/" target="_blank" rel="noopener"><span class="fan" aria-hidden="true"><img src="i/insta-1.webp" alt="" loading="lazy"><img src="i/insta-2.webp" alt="" loading="lazy"><img src="i/insta-3.webp" alt="" loading="lazy"></span><span><b>Больше видео с&nbsp;наших туров в&nbsp;инстаграме</b><span class="s">Загляни, там красиво!</span></span><span class="btn">@voyz_travel</span></a></div>
 <div id="reviews"><h2 class="c with">Отзывы</h2><div class="ars"><button class="ar" type="button" data-go="-1" aria-label="Предыдущие отзывы" disabled></button><button class="ar" type="button" data-go="1" aria-label="Следующие отзывы"></button></div><div class="reels revs">{revs}</div></div>
 <h2 class="c with">С вами в дороге</h2><div class="w team"><div class="guide"><div class="g"><img src="i/pavel.webp" alt="Павел Локтионов" loading="lazy"></div><div><h3>Павел Локтионов</h3><p>Сооснователь VOYZ Travel, опытный путешественник, организатор и гид. За плечами — годы организации авторских путешествий, десятки маршрутов и большой опыт работы с группами на Алтае и в Кыргызстане. Сам водит джип-туры и знает, где находятся самые впечатляющие виды.</p></div></div>
-<div class="guide two"><div class="g"><img src="i/alexandr.webp?v=2" alt="Александр Волгин" loading="lazy"></div><div><h3>Александр Волгин</h3><p>Сооснователь VOYZ Travel, опытный путешественник и гид. Организовал и провёл множество путешествий по Алтаю и Кыргызстану, не раз сопровождая группы по горным маршрутам. Родился в Кыргызстане и знает его не по картам: от горных троп до мест, скрытых от большинства туристов.</p></div></div></div></section>
+<div class="guide two"><div class="g"><img src="i/alexandr.webp" alt="Александр Волгин" loading="lazy"></div><div><h3>Александр Волгин</h3><p>Сооснователь VOYZ Travel, опытный путешественник и гид. Организовал и провёл множество путешествий по Алтаю и Кыргызстану, не раз сопровождая группы по горным маршрутам. Родился в Кыргызстане и знает его не по картам: от горных троп до мест, скрытых от большинства туристов.</p></div></div></div></section>
 <section class="price" id="price"><div class="w"><h2 class="c">Сколько стоит</h2>{sw}{tick}<div class="go c"><h2>Поедете с нами?</h2><button class="btn" type="button" data-form>Хочу в тур</button><p>Оставьте контакт, и мы свяжемся с вами.</p></div></div></section></main>
 <footer><div class="w"><img src="logo.svg" alt="VOYZ" width="110" height="15"><span>{' · '.join(H(x) for x in COMPANY[lang][:2])}</span><a href="{'' if lang == 'ru' else 'en/'}privacy/">Политика конфиденциальности</a></div></footer>
 <dialog id="form" aria-label="Заявка"><form><button class="x" type="button" aria-label="Закрыть">×</button><h2>Хочу в тур</h2><label>Тур<select name="tour" id="ft">{''.join(f'<option>{H(t["name"])}</option>' for t in TOURS)}</select></label><div class="two"><label>Когда<select name="month" id="fm"></select></label><label>Сколько вас<select name="people" id="fp">{''.join(f'<option>{i}</option>' for i in range(1, 9))}</select></label></div>
