@@ -22,7 +22,7 @@ p{margin:0}[hidden]{display:none!important}
 :focus-visible{outline:3px solid #5b7cff;outline-offset:3px}
 /* первый экран */
 .hero{position:relative;min-height:min(100svh,900px);display:grid;grid-template-rows:auto 1fr auto;color:#fff;border-radius:0 0 var(--r) var(--r);overflow:hidden;isolation:isolate}
-.hero>picture{position:absolute;inset:0;z-index:-2}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b16199c,#0b161930 35%,#0b16194d 65%,#0b1619bf)}.hero .k{text-shadow:0 1px 3px #0b1619cc,0 0 16px #0b1619b3}
+.hero>picture{position:absolute;inset:0;z-index:-2}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(48% 26% at 50% 34%,#0b161952,#0b161933 45%,#0b161900),linear-gradient(#0b16199c,#0b161930 35%,#0b16194d 65%,#0b1619bf)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}.top img{width:130px;height:auto}
 .top nav{display:flex;gap:30px;font-weight:700;font-size:15px}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{color:var(--lime)}
 .mid{width:100%;align-self:center;text-align:center;padding:10px 0 40px}
