@@ -2,7 +2,7 @@
 Собирается в new/, оттуда попадает на сервер (server/Dockerfile). Видео и значки берёт из общей папки assets.
 Прежний многостраничный сайт остался в корне репозитория (build_site.py), на сервер он не попадает.
 Цены и даты берутся из data/season2027.json, русские тексты дней из lite/tours.json, английские из lite/en_days.py."""
-import copy, hashlib, html, json, os, re, shutil, sys
+import glob, copy, hashlib, html, json, os, re, shutil, sys
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'new')
 sys.path.insert(0, HERE)
@@ -18,14 +18,20 @@ os.makedirs(OUT + '/i', exist_ok=True); os.makedirs(OUT + '/f', exist_ok=True)
 def photo(src, name, key, box=None):
     """Кадр сайта из исходника: уменьшаем и приводим к общему виду (lite/grade.py)."""
     im = Image.open(src).convert('RGB')
-    if box: im.thumbnail(box)
-    grade(im, key).save(f'{OUT}/i/{name}.webp', quality=86, method=5)
-DONE = set()
+    if box: im.thumbnail(box, Image.LANCZOS)
+    grade(im, key).save(f'{OUT}/i/{name}.webp', quality=90, method=4)
+    return im.width
+DONE = {}
 def img(k, w=1100):
     n = f'{k}-{w}'
-    if n not in DONE: DONE.add(n); photo(f'{ROOT}/assets/img/{k}-l.webp', n, k, (w, w * 2))
+    if n not in DONE: DONE[n] = photo(f'{ROOT}/assets/img/{k}-l.webp', n, k, (w, w * 2))
     return f'i/{n}.webp'
-for f in ('home-kelsuu-1920', 'home-kelsuu-mobile'): photo(f'{ROOT}/assets/img/{f}.webp', f, 'home-kelsuu')
+def sharp(k, small, big, sizes):
+    """Два размера: чётким экранам телефонов и маков нужен большой, иначе браузер растягивает маленький."""
+    a, b = img(k, small), img(k, big)
+    return f'src="{a}" srcset="{a} {DONE[f"{k}-{small}"]}w, {b} {DONE[f"{k}-{big}"]}w" sizes="{sizes}"'
+for f in ('home-kelsuu-1920', 'home-kelsuu-3024'): photo(f'{ROOT}/assets/img/{f}.webp', f, 'home-kelsuu')
+photo(f'{HERE}/hero-mobile.webp', 'home-kelsuu-mobile', 'home-kelsuu')
 for f in os.listdir(HERE + '/fonts'): shutil.copy('%s/fonts/%s' % (HERE, f), OUT + '/f/')
 for f in ('style.css', 'app.js'): shutil.copy('%s/%s' % (HERE, f), OUT)
 for d in ('reel', 'insta'):
@@ -35,7 +41,7 @@ photo(f'{ROOT}/assets/social/together.jpg', 'together', 'together')
 shutil.copy(ROOT + '/assets/logo.svg', OUT)
 PRIVACY, EN = load('data/privacy.json'), {**load('data/en.json'), **UI}
 VER = hashlib.sha1(b''.join(open(f'{HERE}/{f}', 'rb').read() for f in ('style.css', 'app.js'))).hexdigest()[:8]
-PHOTOS = hashlib.sha1(open(f'{HERE}/grade.py', 'rb').read()).hexdigest()[:8]
+PHOTOS = hashlib.sha1(b''.join(open(f, 'rb').read() for f in (f'{HERE}/grade.py', __file__, *sorted(glob.glob(f'{HERE}/reels/*.webp'))))).hexdigest()[:8]
 # природа и люди идут через один; обложки без надписей лежат в lite/reels
 REELS = [('ala-kul', 'С высоты!'), ('song-kul', 'До слёз красиво'), ('mountain-gorge', 'К водопадам'), ('horse-river', 'Верхом через реку'), ('this-land', 'Свобода здесь!'), ('you-and-me', 'Ты, я, Кыргызстан?'), ('mountain-panorama', 'Вот это вид!'), ('everywhere', 'И так везде!'), ('issyk-kul', 'Прыгаем?')]
 
@@ -43,7 +49,7 @@ TOP = ' style="object-position:50% 0"'
 def day(t, i, d):
     name, route, a, small, text, note, *kind = d
     ph = ''.join(f'<div class="b"><img src="{img(k, 520)}" alt="" loading="lazy"{TOP if k == "song_riders" else ""}></div>' for k in small)
-    return f'''<article class="day {' '.join(kind)}" id="{t['slug']}-{i}"><div><div class="ph n{len(small)}"><div class="a"><img src="{img(a)}" alt="{H(route)}" loading="lazy"></div>{ph}<span class="s">{H(note)}</span></div>
+    return f'''<article class="day {' '.join(kind)}" id="{t['slug']}-{i}"><div><div class="ph n{len(small)}"><div class="a"><img {sharp(a, 1100, 1600, '(max-width:800px) 105vw, 645px')} alt="{H(route)}" loading="lazy"></div>{ph}<span class="s">{H(note)}</span></div>
 <div><p class="k">День {i} &nbsp;/&nbsp; {H(route)}</p><h3>{H(name)}</h3>{''.join(f'<p class="t">{H(x)}</p>' for x in text.split(chr(10) * 2))}</div></div></article>'''
 def tab(t, i): return f'<a href="#{t["slug"]}-{i}" aria-label="День {i}"><b><span>День </span>{i}</b></a>'
 def car(color): return f'<svg class="car" viewBox="-24 -17 48 34" width="48" height="34" aria-hidden="true"><path d="M-15-12h8M7-12h8M-15 12h8M7 12h8" stroke="#101416" stroke-width="5" stroke-linecap="round"/><rect x="-21" y="-11" width="42" height="22" rx="7" fill="{color}" stroke="#101416" stroke-width="2.5"/><rect x="-10" y="-8" width="15" height="16" rx="3" fill="#101416"/></svg>'
@@ -100,12 +106,13 @@ def save(path, doc, lang):
     path = ('en/' if lang == 'en' else '') + path
     up = '../' * path.count('/')
     doc = re.sub(r'((?:src|srcset|href|data-video)=")(?!#|https?:|mailto:)', lambda m: m[1] + up, doc)
-    doc = re.sub(r'(i/[\w-]+\.webp)(?=")', rf'\1?v={PHOTOS}', doc)  # новая обработка: новые адреса, иначе браузер покажет старые кадры
+    doc = doc.replace('w, i/', f'w, {up}i/')  # второй адрес в srcset
+    doc = re.sub(r'(i/[\w-]+\.webp)(?=[" ])', rf'\1?v={PHOTOS}', doc)  # новая обработка: новые адреса, иначе браузер покажет старые кадры
     os.makedirs(os.path.join(OUT, path), exist_ok=True)
     open(os.path.join(OUT, path, 'index.html'), 'w', encoding='utf-8').write(doc); print('готово', '/' + path, len(doc))
 
 def home(TOURS, lang):
-    cards = ''.join(f'''<button class="pc" type="button" data-pick="{t['slug']}" aria-pressed="false"><img src="{img(t['img'], 780)}" alt=""><i>{t['p']['days']}</i><b>{H(t['name'])}</b><span>{H(t['card'])}</span><em>{H(t['p']['price'])} за человека</em></button>''' for t in TOURS)
+    cards = ''.join(f'''<button class="pc" type="button" data-pick="{t['slug']}" aria-pressed="false"><img {sharp(t['img'], 780, 1100, '(max-width:800px) 92vw, 390px')} alt=""><i>{t['p']['days']}</i><b>{H(t['name'])}</b><span>{H(t['card'])}</span><em>{H(t['p']['price'])} за человека</em></button>''' for t in TOURS)
     bars = ''.join(f'''<div class="bar" data-t="{t['slug']}"><h2>{H(t['name'])}</h2><p class="k">{t['p']['days']} из Бишкека</p></div><nav class="tabs" data-t="{t['slug']}" aria-label="Дни тура">{''.join(tab(t, i) for i in range(1, len(t['days']) + 1))}</nav>
 <div class="days" data-t="{t['slug']}"><svg aria-hidden="true"><path class="r"/></svg>{car("#d4ff00")}{car("#fff")}{''.join(day(t, i + 1, d) for i, d in enumerate(t['days']))}</div>''' for t in TOURS)
     reels = ''.join(f'<button class="reel" type="button" data-video="../assets/social/{r}.mp4" aria-label="Смотреть видео: {H(n)}"><img src="i/reel-{r}.webp" alt="" loading="lazy"><span class="s">{H(n)}</span></button>' for r, n in REELS)
@@ -117,7 +124,7 @@ def home(TOURS, lang):
 <div class="all"><h4>Когда едем в 2027</h4><div class="dt">{''.join(f'<button type="button" data-form data-date="{H(w)}">{H(w)}</button>' for w in t['p']['when'])}</div></div></div></div>''' for t in TOURS)
     data = json.dumps({'less': EN['Свернуть'] if lang == 'en' else 'Свернуть', 'more': EN['Читать полностью'] if lang == 'en' else 'Читать полностью', 'any': EN['Пока не знаю'] if lang == 'en' else 'Пока не знаю', 'tours': [{'slug': t['slug'], 'name': t['name'], 'when': t['p']['when']} for t in TOURS]}, ensure_ascii=False)
     doc = head('Туры на внедорожниках по Кыргызстану — VOYZ Travel', 'Три тура по Кыргызстану на внедорожниках: каньоны, Иссык-Куль, высокогорные озёра и юрты. 7 или 8 дней, группа 6–8 человек, даты и цены на 2027 год.', '', lang) + f'''<body>
-<header class="hero"><picture><source media="(max-width:700px)" srcset="i/home-kelsuu-mobile.webp"><img src="i/home-kelsuu-1920.webp" alt="Озеро Кель-Суу между скалами" fetchpriority="high"></picture>
+<header class="hero"><picture><source media="(max-width:700px)" srcset="i/home-kelsuu-mobile.webp"><img src="i/home-kelsuu-1920.webp" srcset="i/home-kelsuu-1920.webp 1920w, i/home-kelsuu-3024.webp 3024w" sizes="100vw" alt="Озеро Кель-Суу между скалами" fetchpriority="high"></picture>
 <div class="w top"><img src="logo.svg" alt="VOYZ" width="130" height="17"><nav aria-label="Меню"><a href="#tours">Туры</a><a href="#program">Программа</a><a href="#video">Видео</a><a href="#price">Стоимость</a></nav>{switch(lang)}</div>
 <div class="w mid"><p class="k">Туры май–октябрь 2027</p><h1>Кыргызстан</h1><span class="s">Едем в горы!</span>{SUN}</div>
 <div class="w bot"><span>Старт и финиш: Бишкек</span><a href="#tours">Листай вниз ↓</a><span>На внедорожниках, 6–8 человек</span></div></header>
